@@ -1,0 +1,1579 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Introdução ao Java EE com o IDE NetBeans e o servidor de aplicações GlassFish">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/pt-javaee-juin-2012/versao-3-portar-a-aplicacao-pam-para-um-servidor-de-aplicacoes-glassfish.html">
+      
+      
+        <link rel="prev" href="versao-2-arquitetura-openejb--jpa.html">
+      
+      
+        <link rel="next" href="versao-4---clienteservidor-numa-arquitetura-de-servicos-web.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>7. Versão 3: Portar a aplicação PAM para um servidor de aplicações GlassFish - Introdução ao Java EE com o IDE NetBeans e o servidor de aplicações GlassFish</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Introdução ao Java EE com o IDE NetBeans e o servidor de aplicações GlassFish";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#7-versao-3-portar-a-aplicacao-pam-para-um-servidor-de-aplicacoes-glassfish" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Introdução ao Java EE com o IDE NetBeans e o servidor de aplicações GlassFish" class="md-header__button md-logo" aria-label="Introdução ao Java EE com o IDE NetBeans e o servidor de aplicações GlassFish" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introdução ao Java EE com o IDE NetBeans e o servidor de aplicações GlassFish
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              7. Versão 3: Portar a aplicação PAM para um servidor de aplicações GlassFish
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Mudar para o modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Mudar para o modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/pt-javaee-juin-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Introdução ao Java EE com o IDE NetBeans e o servidor de aplicações GlassFish" class="md-nav__button md-logo" aria-label="Introdução ao Java EE com o IDE NetBeans e o servidor de aplicações GlassFish" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introdução ao Java EE com o IDE NetBeans e o servidor de aplicações GlassFish
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/pt-javaee-juin-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bem-vindo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="introducao.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introdução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="arquitetura-em-camadas-de-uma-aplicacao-java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Arquitetura em camadas de uma aplicação Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ferramentas-utilizadas-neste-documento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Ferramentas utilizadas neste documento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="-o-jpa-uma-visao-geral.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.  o JPA: Uma visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="versao-1-arquitetura-spring--jpa.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Versão 1: Arquitetura Spring / JPA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="versao-2-arquitetura-openejb--jpa.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Versão 2: Arquitetura OpenEJB / JPA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Versão 3: Portar a aplicação PAM para um servidor de aplicações GlassFish
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="versao-3-portar-a-aplicacao-pam-para-um-servidor-de-aplicacoes-glassfish.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Versão 3: Portar a aplicação PAM para um servidor de aplicações GlassFish
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#71-a-parte-server-e-da-aplicacao-clienteservidor-pam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. A parte server- e da aplicação cliente/servidor PAM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.1. A parte server- e da aplicação cliente/servidor PAM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#711-a-arquitetura-da-aplicacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1.1. A arquitetura da aplicação
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.1.1. A arquitetura da aplicação">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#7111-o-projeto-netbeans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1.1.1. O Projeto NetBeans
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7112-configurar-a-camada-de-persistencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1.1.2. Configurar a camada de persistência
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7113-insercao-das-camadas-jpa-dao-business" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1.1.3. Inserção das camadas [JPA, DAO, Business]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7114-configurar-o-servidor-glassfish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1.1.4. Configurar o servidor GlassFish
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7115-implementacao-do-modulo-ejb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1.1.5. Implementação do módulo EJB
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#72-cliente-de-consola-versao-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Cliente de Consola - Versão 1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.2. Cliente de Consola - Versão 1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#721-o-projeto-do-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2.1. O projeto do cliente
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#73-consola-do-cliente-versao-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Consola do cliente - versão 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#74-o-cliente-swing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. O Cliente Swing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="versao-4---clienteservidor-numa-arquitetura-de-servicos-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Versão 4 – Cliente/Servidor numa arquitetura de serviços Web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="introducao-ao-java-server-faces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Introdução ao Java Server Faces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="versao-5---aplicacao-web-pam--jsf.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Versão 5 - Aplicação Web PAM / JSF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="versao-6---integracao-da-camada-web-numa-arquitetura-jsfejb-de-tres-camadas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versão 6 - Integração da camada web numa arquitetura JSF/EJB de três camadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="versao-7---aplicacao-web-pam-com-multiplas-vistasmultiplas-paginas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Versão 7 - Aplicação Web PAM com múltiplas vistas/múltiplas páginas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="versao-8-portar-a-aplicacao-para-um-ambiente-spring--tomcat.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Versão 8: Portar a aplicação para um ambiente Spring / Tomcat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="versao-9-implementacao-da-camada-web-com-o-primefaces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Versão 9: Implementação da camada web com o PrimeFaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><a id="refheading87481112820228"></a></p>
+<h1 id="7-versao-3-portar-a-aplicacao-pam-para-um-servidor-de-aplicacoes-glassfish">7. <span style="color: #365f91">Versão 3: Portar a aplicação PAM para um servidor de aplicações GlassFish</span></h1>
+<p>Propomos colocar os EJBs das camadas [business] e [DAO] da arquitetura OpenEJB/EclipseLink no contentor de um servidor de aplicações GlassFish.</p>
+<p><strong>A implementação atual com OpenEJB / EclipseLink</strong></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000050D00000105A1899474.png" width="647" height="131" style="display:inline-block; margin:4px;width:17.106cm;height:3.454cm;" class="odt-zoomable" data-zoom-src="images/100000000000050D00000105A1899474.png" /></td></tr></table>
+
+<p>Acima, a camada [ui] utiliza a interface remota da camada [business].</p>
+<p>Testámos dois contextos de execução: <em>local</em> e <em>remoto</em>. No último modo, a camada [ui] atuou como cliente da camada [business], que é implementada por EJBs. Para operar no modo cliente/servidor, em que o cliente e o servidor são executados em duas JVMs separadas, iremos implementar as camadas [business, DAO, JPA] no servidor Java EE GlassFish. Este servidor está incluído no NetBeans.</p>
+<p><strong>A implementação a ser construída com o servidor GlassFish</strong></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005070000011F70FB01BD.png" width="644" height="144" style="display:inline-block; margin:4px;width:17.027cm;height:3.798cm;" class="odt-zoomable" data-zoom-src="images/10000000000005070000011F70FB01BD.png" /></td></tr></table>
+
+<ul>
+  <li>a camada [ui] será executada num ambiente Java SE (Standard Edition)
+  </li>
+  <li>As camadas [lógica de negócio, DAO, JPA] serão executadas num ambiente Java EE (Enterprise Edition) num servidor GlassFish v3
+  </li>
+  <li>O cliente comunicará com o servidor através de uma rede TCP/IP. A comunicação de rede é transparente para o programador, embora este deva estar ciente de que o cliente e o servidor trocam objetos serializados para comunicar, e não referências a objetos. O protocolo de rede utilizado para esta comunicação denomina-se RMI (Remote Method Invocation), um protocolo utilizável apenas entre duas aplicações Java.
+  </li>
+  <li>A implementação JPA utilizada no servidor GlassFish será o EclipseLink.
+  </li>
+</ul>
+
+<p><a id="refheading87483112820228"></a>
+<a id="serveur-ejb-sunas9"></a></p>
+<h2 id="71-a-parte-server-e-da-aplicacao-clienteservidor-pam">7.1. <span style="color: #4f81bd">A parte server- e da aplicação cliente/servidor PAM</span></h2>
+<p><a id="refheading87485112820228"></a></p>
+<h3 id="711-a-arquitetura-da-aplicacao">7.1.1. <span style="color: #4f81bd">A arquitetura da aplicação</span></h3>
+<p>Aqui, estamos a examinar o componente do lado do servidor que será hospedado pelo contentor EJB3 do servidor GlassFish:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004E0000000D4BD2C2A10.png" width="624" height="106" style="display:inline-block; margin:4px;width:16.51cm;height:2.805cm;" class="odt-zoomable" data-zoom-src="images/10000000000004E0000000D4BD2C2A10.png" /></td></tr></table>
+
+<p>O objetivo é portar para o servidor GlassFish o que já foi desenvolvido e testado com o contentor OpenEJB. Esta é a vantagem do OpenEJB e, de forma mais geral, dos contentores EJB incorporados: permitem-nos testar a aplicação num ambiente de execução simplificado. Depois de a aplicação ter sido testada, basta portá-la para um servidor de destino, neste caso o servidor GlassFish.</p>
+<p><a id="refheading87487112820228"></a></p>
+<h4 id="7111-o-projeto-netbeans">7.1.1.1. <span style="color: #4f81bd">O Projeto NetBeans</span></h4>
+<p>Vamos começar por criar um novo projeto NetBeans:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000042B00000112DF5EEDFF.png" width="534" height="137" style="display:inline-block; margin:4px;width:14.116cm;height:3.625cm;" class="odt-zoomable" data-zoom-src="images/100000000000042B00000112DF5EEDFF.png" /></td></tr></table>
+
+<ul>
+  <li>em [1], novo projeto
+  </li>
+  <li>Em [2], selecione a categoria <i>«Maven</i>» e, em [3], selecione o tipo de<i> módulo «EJB</i>». O objetivo é compilar um projeto que será hospedado e executado por um contentor EJB, nomeadamente o servidor GlassFish.
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004B1000000BE212BF282.png" width="601" height="95" style="display:inline-block; margin:4px;width:15.889cm;height:2.514cm;" class="odt-zoomable" data-zoom-src="images/10000000000004B1000000BE212BF282.png" /></td></tr></table>
+
+<ul>
+  <li>Utilizando o botão [4a], selecione a pasta pai para a pasta do projeto ou digite o seu nome diretamente em [4b].
+  </li>
+  <li>Em [5], atribua um nome ao projeto
+  </li>
+  <li>Em [6], selecione o servidor de aplicações no qual será executado. O servidor selecionado aqui é um dos que estão visíveis no separador [Runtime / Servers], neste caso o GlassFish v3.
+  </li>
+  <li>Em [7], selecione a versão do Java EE.
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000441000000CF1BC9628C.png" width="545" height="104" style="display:inline-block; margin:4px;width:14.407cm;height:2.739cm;" class="odt-zoomable" data-zoom-src="images/1000000000000441000000CF1BC9628C.png" /></td></tr></table>
+
+<ul>
+  <li>Em [1], o novo projeto. Este difere de um projeto Java padrão em alguns aspetos:
+    <ul>
+      <li>é criada automaticamente uma ramificação [Outras Fontes] [2]. Esta irá conter, em particular, o ficheiro [persistence.xml] que configura a camada JPA,
+      </li>
+      <li>Se compilar o projeto (Build), surge uma dependência [javaee-api-6.0] [3]. É do tipo <i>«provided» </i>porque é fornecida em tempo de execução pelo contentor EJB Glassfish.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><a id="creation-jdbc-dbpam-debut"></a>
+<a id="refheading87489112820228"></a></p>
+<h4 id="7112-configurar-a-camada-de-persistencia">7.1.1.2. <span style="color: #4f81bd">Configurar a camada de persistência</span></h4>
+<p>Por «configuração da camada de persistência», entendemos a criação do ficheiro [persistence.xml], que define:</p>
+<ul>
+  <li>a implementação JPA a utilizar
+  </li>
+  <li>a definição da fonte de dados utilizada pela camada JPA. Esta será uma fonte JDBC gerida pelo servidor GlassFish.
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000515000001159EE7A0EC.png" width="651" height="139" style="display:inline-block; margin:4px;width:17.212cm;height:3.665cm;" class="odt-zoomable" data-zoom-src="images/1000000000000515000001159EE7A0EC.png" /></td></tr></table>
+
+<p>Podemos proceder da seguinte forma. Primeiro, no separador [Runtime / Databases], iremos criar [1] uma ligação à base de dados MySQL5 / dbpam_eclipselink:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001D50000012002E25FA9.png" width="235" height="144" style="display:inline-block; margin:4px;width:6.205cm;height:3.81cm;" class="odt-zoomable" data-zoom-src="images/10000000000001D50000012002E25FA9.png" /></td></tr></table>
+
+<p>Depois de fazer isso, podemos passar à criação do recurso JDBC<a id="ressource-glassfish-jdbc-dbpam-eclipseli"></a> utilizado pelo módulo EJB:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000034F00000170EF770EC6.png" width="424" height="184" style="display:inline-block; margin:4px;width:11.206cm;height:4.868cm;" class="odt-zoomable" data-zoom-src="images/100000000000034F00000170EF770EC6.png" /></td></tr></table>
+
+<ul>
+  <li>Em [1], crie um novo ficheiro — certifique-se de que o projeto EJB está selecionado antes de realizar esta operação
+  </li>
+  <li>Em [2], selecione o projeto EJB
+  </li>
+  <li>Em [3], selecione a categoria [Glassfish]
+  </li>
+  <li>em [4], selecione «Criar um recurso JDBC»
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005090000026169D80A60.png" width="645" height="305" style="display:inline-block; margin:4px;width:17.053cm;height:8.057cm;" class="odt-zoomable" data-zoom-src="images/10000000000005090000026169D80A60.png" /></td></tr></table>
+
+<ul>
+  <li>em [5], especifique que o recurso JDBC utilizará um novo conjunto de ligações. Note que um conjunto de ligações é um conjunto de ligações abertas utilizado para acelerar as interações da aplicação com a base de dados.
+  </li>
+  <li>em [6], atribua um nome JNDI ao recurso JDBC criado. Este nome pode ser qualquer coisa, mas geralmente assume a forma <i>jdbc/nome</i>. Este nome JNDI será utilizado no ficheiro [persistence.xml] para designar a fonte de dados que a implementação JPA deve utilizar.
+  </li>
+  <li>Em [7], atribua qualquer nome ao conjunto de ligações que será criado
+  </li>
+  <li>Na lista suspensa [8], selecione a ligação JDBC criada anteriormente para a base de dados MySQL / dbpam_eclipselink.
+  </li>
+  <li>Em [9], um resumo das propriedades do conjunto de ligações — deixe tudo como está
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000044B000002C11F4E266A.png" width="550" height="353" style="display:inline-block; margin:4px;width:14.54cm;height:9.327cm;" class="odt-zoomable" data-zoom-src="images/100000000000044B000002C11F4E266A.png" /></td></tr></table>
+
+<ul>
+  <li>Em [10], pode especificar várias propriedades do conjunto de ligações — mantenha os valores predefinidos
+  </li>
+  <li>Em [11], após concluir o assistente para criar um recurso JDBC para o módulo EJB, foi criado um ficheiro [glassfish-resources.xml] na ramificação [Outras Fontes]. O conteúdo deste ficheiro é o seguinte:
+  </li>
+</ul>
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#__codelineno-0-15">15</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1">// it&#39;s okay - you can ask for the payslip in the [metier] layer</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="w">    </span><span class="n">IMetierRemote</span><span class="w"> </span><span class="n">metier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="w">    </span><span class="n">FeuilleSalaire</span><span class="w"> </span><span class="n">feuilleSalaire</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="w">       </span><span class="c1">// configure the embedded Open EJB container</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="p">...</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="w">       </span><span class="c1">// remote business layer instantiation</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="w">      </span><span class="n">metier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">IMetierRemote</span><span class="p">)</span><span class="w"> </span><span class="n">initialContext</span><span class="p">.</span><span class="na">lookup</span><span class="p">(</span><span class="s">&quot;MetierRemote&quot;</span><span class="p">);</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="w">       </span><span class="c1">// wage sheet calculation</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="w">      </span><span class="n">feuilleSalaire</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">metier</span><span class="p">.</span><span class="na">calculerFeuilleSalaire</span><span class="p">(</span><span class="n">args</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="n">nbHeuresTravaillées</span><span class="p">,</span><span class="w"> </span><span class="n">nbJoursTravaillés</span><span class="p">);</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">PamException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="p">...</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="p">...</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="w">    </span><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>O ficheiro [glassfish-resources.xml] é um ficheiro XML que contém todos os dados recolhidos pelo assistente. Será utilizado pelo NetBeans para solicitar a criação do recurso JDBC necessário a este módulo ao implementar o módulo EJB no servidor GlassFish.</p>
+<p>Pode agora criar o ficheiro [persistence.xml], que irá configurar a camada JPA do módulo EJB:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003590000014335F1E419.png" width="429" height="161" style="display:inline-block; margin:4px;width:11.338cm;height:4.272cm;" class="odt-zoomable" data-zoom-src="images/10000000000003590000014335F1E419.png" /></td></tr></table>
+
+<ul>
+  <li>Em [1], crie um novo ficheiro — certifique-se de que o projeto EJB está selecionado antes de realizar esta operação
+  </li>
+  <li>em [2], selecione o projeto EJB
+  </li>
+  <li>em [3], selecione a categoria [Persistência]
+  </li>
+  <li>em [4], crie uma unidade de persistência
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000480000000FE2467F337.png" width="576" height="127" style="display:inline-block; margin:4px;width:15.24cm;height:3.36cm;" class="odt-zoomable" data-zoom-src="images/1000000000000480000000FE2467F337.png" /></td></tr></table>
+
+<ul>
+  <li>em [5], atribua um nome à unidade de persistência
+  </li>
+  <li>Em [6], são apresentadas várias implementações JPA. Aqui, selecione [EclipseLink]. Podem ser utilizadas outras implementações, desde que inclua as bibliotecas que as implementam juntamente com as do servidor GlassFish.
+  </li>
+  <li>Na lista suspensa [7], selecione a fonte de dados JDBC [jdbc/dbpam_eclipselink] que acabou de ser criada.
+  </li>
+  <li>Em [8], especifique que as transações são geridas pelo contentor EJB
+  </li>
+  <li>Em [9], especifique que nenhuma operação deve ser realizada na fonte de dados ao implementar o módulo EJB no servidor. Isto porque o módulo EJB utilizará uma base de dados [dbpam_eclipselink] que já foi criada.
+  </li>
+  <li>No final do assistente, foi criado um ficheiro [persistence.xml] [10]. O seu conteúdo é o seguinte:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;?</span><span style="color:#3f7f7f">xml</span> <span style="color:#7f007f">version</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;1.0&quot;</span> <span style="color:#7f007f">encoding</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;UTF-8&quot;</span><span style="color:#008080">?&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;!</span><span style="color:#3f7f7f">DOCTYPE</span> <span style="color:#008080">resources</span> <span style="color:#808080">PUBLIC</span> <span style="color:#008080">&quot;-//GlassFish.org//DTD GlassFish Application Server 3.1 Resource Definitions//EN&quot;</span> <span style="color:#3f7f5f">&quot;http://glassfish.org/dtds/glassfish-resources_1_5.dtd&quot;</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">resources</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">jdbc-resource</span> <span style="color:#7f007f">enabled</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;true&quot;</span> <span style="color:#7f007f">jndi-name</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;jdbc/dbpam_eclipselink&quot;</span> <span style="color:#7f007f">object-type</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;user&quot;</span> <span style="color:#7f007f">pool-name</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;dbpamEclipselinkConnectionPool&quot;</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">description</span><span style="color:#008080">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">jdbc-resource</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">jdbc-connection-pool</span> <span style="color:#7f007f">allow-non-component-callers</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;false&quot;</span> <span style="color:#7f007f">associate-with-thread</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;false&quot;</span> <span style="color:#7f007f">connection-creation-retry-attempts</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;0&quot;</span> <span style="color:#7f007f">connection-creation-retry-interval-in-seconds</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;10&quot;</span> <span style="color:#7f007f">connection-leak-reclaim</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;false&quot;</span> <span style="color:#7f007f">connection-leak-timeout-in-seconds</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;0&quot;</span> <span style="color:#7f007f">connection-validation-method</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;auto-commit&quot;</span> <span style="color:#7f007f">datasource-classname</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;com.mysql.jdbc.jdbc2.optional.MysqlDataSource&quot;</span> <span style="color:#7f007f">fail-all-connections</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;false&quot;</span> <span style="color:#7f007f">idle-timeout-in-seconds</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;300&quot;</span> <span style="color:#7f007f">is-connection-validation-required</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;false&quot;</span> <span style="color:#7f007f">is-isolation-level-guaranteed</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;true&quot;</span> <span style="color:#7f007f">lazy-connection-association</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;false&quot;</span> <span style="color:#7f007f">lazy-connection-enlistment</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;false&quot;</span> <span style="color:#7f007f">match-connections</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;false&quot;</span> <span style="color:#7f007f">max-connection-usage-count</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;0&quot;</span> <span style="color:#7f007f">max-pool-size</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;32&quot;</span> <span style="color:#7f007f">max-wait-time-in-millis</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;60000&quot;</span> <span style="color:#7f007f">name</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;dbpamEclipselinkConnectionPool&quot;</span> <span style="color:#7f007f">non-transactional-connections</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;false&quot;</span> <span style="color:#7f007f">pool-resize-quantity</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;2&quot;</span> <span style="color:#7f007f">res-type</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;javax.sql.DataSource&quot;</span> <span style="color:#7f007f">statement-timeout-in-seconds</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;-1&quot;</span> <span style="color:#7f007f">steady-pool-size</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;8&quot;</span> <span style="color:#7f007f">validate-atmost-once-period-in-seconds</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;0&quot;</span> <span style="color:#7f007f">wrap-jdbc-objects</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;false&quot;</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">property</span> <span style="color:#7f007f">name</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;URL&quot;</span> <span style="color:#7f007f">value</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;jdbc:mysql://localhost:3306/dbpam_eclipselink&quot;</span><span style="color:#008080">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">property</span> <span style="color:#7f007f">name</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;User&quot;</span> <span style="color:#7f007f">value</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;root&quot;</span><span style="color:#008080">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">property</span> <span style="color:#7f007f">name</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;Password&quot;</span> <span style="color:#7f007f">value</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;&quot;</span><span style="color:#008080">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">jdbc-connection-pool</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">resources</span><span style="color:#008080">&gt;</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li>linha 3: o nome da unidade de persistência [<span style="color: #0000ff">mv-pam-ejb-metier-dao-eclipselinkPU</span>] e o tipo de transação (JTA para um contentor EJB)
+  </li>
+  <li>linha 5: o nome JNDI da fonte de dados utilizada pela camada de persistência: jdbc/dbpam_eclipselink
+  </li>
+  <li>linha 6: as entidades JPA não estão especificadas. Serão procuradas no classpath do módulo EJB.
+  </li>
+  <li>O nome da implementação JPA (Hibernate, EclipseLink, etc.) utilizada não está especificado. Neste caso, o GlassFish v3 utiliza <i>o EclipseLink </i>por predefinição.
+  </li>
+</ul>
+
+<p><a id="deploiement-ejb-sun"></a>
+<a id="refheading87491112820228"></a></p>
+<h4 id="7113-insercao-das-camadas-jpa-dao-business">7.1.1.3. <span style="color: #4f81bd">Inserção das camadas [JPA, DAO, Business]</span></h4>
+<p>Agora que o ficheiro [persistence.xml] foi definido, podemos prosseguir com a inserção das camadas [business, DAO, JPA] da aplicação empresarial [pam] no projeto:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004F600000110C65D123D.png" width="635" height="136" style="display:inline-block; margin:4px;width:16.801cm;height:3.598cm;" class="odt-zoomable" data-zoom-src="images/10000000000004F600000110C65D123D.png" /></td></tr></table>
+
+<p>Estas três camadas são idênticas às que existiam no OpenEJB. Podemos simplesmente copiar e colar entre os dois projetos. É isso que estamos a fazer agora:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000183000000CCE314B124.png" width="194" height="102" style="display:inline-block; margin:4px;width:5.121cm;height:2.699cm;" class="odt-zoomable" data-zoom-src="images/1000000000000183000000CCE314B124.png" /></td></tr></table>
+
+<ul>
+  <li>em [1], o resultado da cópia dos pacotes [jpa, dao, business, exception] do projeto [mv-pam-openejb-eclipselink] para o módulo EJB [mv-pam-ejb-business-dao-jpa-eclipselink]
+  </li>
+</ul>
+
+<p><a id="refheading87493112820228"></a></p>
+<h4 id="7114-configurar-o-servidor-glassfish">7.1.1.4. <span style="color: #4f81bd">Configurar o servidor GlassFish</span></h4>
+<p>Ainda precisamos de configurar o servidor GlassFish em duas áreas:</p>
+<ul>
+  <li>A camada JPA é implementada pelo EclipseLink. Temos de garantir que o servidor GlassFish possui as bibliotecas necessárias para esta implementação JPA.
+  </li>
+  <li>A fonte de dados é uma base de dados MySQL. Temos de garantir que o servidor GlassFish possui o controlador JDBC para este sistema de gestão de bases de dados.
+  </li>
+</ul>
+
+<p>Poderá verificar que estas bibliotecas estão em falta ao implementar o módulo EJB. Aqui está uma das várias formas de adicionar as bibliotecas em falta ao servidor GlassFish:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004F70000026122F484E5.png" width="636" height="305" style="display:inline-block; margin:4px;width:16.815cm;height:8.057cm;" class="odt-zoomable" data-zoom-src="images/10000000000004F70000026122F484E5.png" /></td></tr></table>
+
+<ul>
+  <li>Em [1], visualize as propriedades do servidor GlassFish
+  </li>
+  <li>Em [2], anote a pasta de domínios do servidor. Vamos referir-nos a ela como &lt;domains&gt;
+  </li>
+  <li>Na pasta &lt;domains&gt;\domain1\lib, coloque as bibliotecas em falta. No exemplo, foram adicionadas as bibliotecas Hibernate (lib/hibernate-tools) e o controlador JDBC do MySQL (lib/misc). Por predefinição, o servidor GlassFish inclui as bibliotecas EclipseLink. Por isso, iremos adicionar apenas o controlador JDBC do MySQL.
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002AD000000D1538BBF7F.png" width="343" height="105" style="display:inline-block; margin:4px;width:9.063cm;height:2.766cm;" class="odt-zoomable" data-zoom-src="images/10000000000002AD000000D1538BBF7F.png" /></td></tr></table>
+
+<ul>
+  <li>Em [1], no separador [Serviços], iniciamos o servidor GlassFish v3
+  </li>
+  <li>Em [2], ele está ativo
+  </li>
+</ul>
+
+<p><a id="refheading87495112820228"></a></p>
+<h4 id="7115-implementacao-do-modulo-ejb">7.1.1.5. <span style="color: #4f81bd">Implementação do módulo EJB</span></h4>
+<p>Vamos agora implementar o módulo EJB no servidor GlassFish:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004DF000001981F243F13.png" width="624" height="204" style="display:inline-block; margin:4px;width:16.498cm;height:5.398cm;" class="odt-zoomable" data-zoom-src="images/10000000000004DF000001981F243F13.png" /></td></tr></table>
+
+<ul>
+  <li>Em [1], o módulo EJB é implementado
+  </li>
+  <li>Em [2], a árvore do servidor GlassFish é atualizada
+  </li>
+  <li>em [3], após a implementação, o módulo EJB aparece no ramo [Applications] do servidor GlassFish
+  </li>
+  <li>em [4], o recurso JDBC [jdbc / dbpam_eclipselink] foi criado no servidor GlassFish. Recorde-se que o definimos na Secção<a href="#ressource-glassfish-jdbc-dbpam-eclipselink"><u><span style="color: #0563c1"> 7.1.1.2</span></u></a>.
+  </li>
+</ul>
+
+<p>Durante a implementação, o servidor GlassFish regista as seguintes informações na consola:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#800080">&lt;persistence</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">version</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">2.0</span><span style="color:#800080">&quot;</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">xmlns</span><span style="color:#800080">=&quot;</span><span style="color:#000080">http://java.sun.com/xml/ns/persistence</span><span style="color:#800080">&quot;</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">xmlns:xsi</span><span style="color:#800080">=&quot;</span><span style="color:#000080">http://www.w3.org/2001/XMLSchema-instance</span><span style="color:#800080">&quot;</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">xsi:schemaLocation</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd</span><span style="color:#800080">&quot;&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#800080">&lt;persistence-unit</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">name</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">mv-pam-ejb-metier-dao-eclipselinkPU</span><span style="color:#800080">&quot;</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">transaction-type</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">JTA</span><span style="color:#800080">&quot;&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#800080">&lt;jta-data-source&gt;</span><span style="color:#000000">jdbc/dbpam_eclipselink</span><span style="color:#800080">&lt;/jta-data-source&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#800080">&lt;exclude-unlisted-classes&gt;</span><span style="color:#000000">false</span><span style="color:#800080">&lt;/exclude-unlisted-classes&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#800080">&lt;properties/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#800080">&lt;/persistence-unit&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;/persistence&gt;</span></span>
+</code></pre></div>
+
+<p>Note que as linhas </p>
+<ul>
+  <li>3, 6, 8 e 11: os nomes JNDI portáteis dos EJBs implementados. O Java EE 6 introduziu o conceito de nomes JNDI portáteis. Isto denota um nome JNDI reconhecido por todos os servidores Java EE 6. Com o Java EE 5, os nomes JNDI são específicos do servidor que está a ser utilizado.
+  </li>
+  <li>4, 7, 9, 12: os nomes JNDI dos EJBs implementados num formato específico do GlassFish v3.
+  </li>
+</ul>
+
+<p>Estes nomes serão úteis para a aplicação de consola que vamos escrever para utilizar o módulo EJB implementado.</p>
+<p><a id="refheading87497112820228"></a></p>
+<h2 id="72-cliente-de-consola-versao-1">7.2. <span style="color: #4f81bd">Cliente de Consola - Versão 1</span></h2>
+<p>Agora que implementámos o lado do servidor da nossa aplicação cliente/servidor, vamos examinar o lado do cliente [1]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005000000011C36BF16CA.png" width="640" height="142" style="display:inline-block; margin:4px;width:16.933cm;height:3.757cm;" class="odt-zoomable" data-zoom-src="images/10000000000005000000011C36BF16CA.png" /></td></tr></table>
+
+<p><a id="refheading87499112820228"></a></p>
+<h3 id="721-o-projeto-do-cliente">7.2.1. <span style="color: #4f81bd">O projeto do cliente</span></h3>
+<p>Criamos um novo projeto Maven do tipo [Aplicação Java] com o nome [mv-pam-client-ejb-metier-dao-eclipselink]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001C6000000D896CA4C59.png" width="227" height="108" style="display:inline-block; margin:4px;width:6.006cm;height:2.858cm;" class="odt-zoomable" data-zoom-src="images/10000000000001C6000000D896CA4C59.png" /></td></tr></table>
+
+<ul>
+  <li>em [1], o projeto cliente
+  </li>
+</ul>
+
+<p>No ficheiro [pom.xml], adicionamos as seguintes dependências:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-1-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-1-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-1-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-1-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-1-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-1-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-1-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-1-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-1-10">10</a></span>
+<span class="normal"><a href="#__codelineno-1-11">11</a></span>
+<span class="normal"><a href="#__codelineno-1-12">12</a></span>
+<span class="normal"><a href="#__codelineno-1-13">13</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="nl">INFO</span><span class="p">:</span><span class="w"> </span><span class="n">Realm</span><span class="w"> </span><span class="n">admin</span><span class="o">-</span><span class="n">realm</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">classtype</span><span class="w"> </span><span class="n">com</span><span class="p">.</span><span class="na">sun</span><span class="p">.</span><span class="na">enterprise</span><span class="p">.</span><span class="na">security</span><span class="p">.</span><span class="na">auth</span><span class="p">.</span><span class="na">realm</span><span class="p">.</span><span class="na">file</span><span class="p">.</span><span class="na">FileRealm</span><span class="w"> </span><span class="n">successfully</span><span class="w"> </span><span class="n">created</span><span class="p">.</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="p">....</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="nl">INFO</span><span class="p">:</span><span class="w"> </span><span class="n">Portable</span><span class="w"> </span><span class="n">JNDI</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">EJB</span><span class="w"> </span><span class="n">IndemniteDao</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">java</span><span class="p">:</span><span class="n">global</span><span class="o">/</span><span class="n">pam</span><span class="o">-</span><span class="n">serveur</span><span class="o">-</span><span class="n">metier</span><span class="o">-</span><span class="n">dao</span><span class="o">-</span><span class="n">jpa</span><span class="o">-</span><span class="n">eclipselink</span><span class="o">/</span><span class="n">IndemniteDao</span><span class="o">!</span><span class="n">DAO</span><span class="p">.</span><span class="na">IIndemniteDaoLocal</span><span class="p">,</span><span class="w"> </span><span class="n">java</span><span class="p">:</span><span class="n">global</span><span class="o">/</span><span class="n">pam</span><span class="o">-</span><span class="n">serveur</span><span class="o">-</span><span class="n">metier</span><span class="o">-</span><span class="n">dao</span><span class="o">-</span><span class="n">jpa</span><span class="o">-</span><span class="n">eclipselink</span><span class="o">/</span><span class="n">IndemniteDao</span><span class="o">!</span><span class="n">DAO</span><span class="p">.</span><span class="na">IIndemniteDaoRemote</span><span class="o">]</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="nl">INFO</span><span class="p">:</span><span class="w"> </span><span class="n">Glassfish</span><span class="o">-</span><span class="n">specific</span><span class="w"> </span><span class="p">(</span><span class="n">Non</span><span class="o">-</span><span class="n">portable</span><span class="p">)</span><span class="w"> </span><span class="n">JNDI</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">EJB</span><span class="w"> </span><span class="n">IndemniteDao</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">DAO</span><span class="p">.</span><span class="na">IIndemniteDaoRemote</span><span class="err">#</span><span class="n">DAO</span><span class="p">.</span><span class="na">IIndemniteDaoRemote</span><span class="p">,</span><span class="w"> </span><span class="n">DAO</span><span class="p">.</span><span class="na">IIndemniteDaoRemote</span><span class="o">]</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="p">...</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="nl">INFO</span><span class="p">:</span><span class="w"> </span><span class="n">Portable</span><span class="w"> </span><span class="n">JNDI</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">EJB</span><span class="w"> </span><span class="n">CotisationDao</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">java</span><span class="p">:</span><span class="n">global</span><span class="o">/</span><span class="n">pam</span><span class="o">-</span><span class="n">serveur</span><span class="o">-</span><span class="n">metier</span><span class="o">-</span><span class="n">dao</span><span class="o">-</span><span class="n">jpa</span><span class="o">-</span><span class="n">eclipselink</span><span class="o">/</span><span class="n">CotisationDao</span><span class="o">!</span><span class="n">DAO</span><span class="p">.</span><span class="na">ICotisationDaoLocal</span><span class="p">,</span><span class="w"> </span><span class="n">java</span><span class="p">:</span><span class="n">global</span><span class="o">/</span><span class="n">pam</span><span class="o">-</span><span class="n">serveur</span><span class="o">-</span><span class="n">metier</span><span class="o">-</span><span class="n">dao</span><span class="o">-</span><span class="n">jpa</span><span class="o">-</span><span class="n">eclipselink</span><span class="o">/</span><span class="n">CotisationDao</span><span class="o">!</span><span class="n">DAO</span><span class="p">.</span><span class="na">ICotisationDaoRemote</span><span class="o">]</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="nl">INFO</span><span class="p">:</span><span class="w"> </span><span class="n">Glassfish</span><span class="o">-</span><span class="n">specific</span><span class="w"> </span><span class="p">(</span><span class="n">Non</span><span class="o">-</span><span class="n">portable</span><span class="p">)</span><span class="w"> </span><span class="n">JNDI</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">EJB</span><span class="w"> </span><span class="n">CotisationDao</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">DAO</span><span class="p">.</span><span class="na">ICotisationDaoRemote</span><span class="p">,</span><span class="w"> </span><span class="n">DAO</span><span class="p">.</span><span class="na">ICotisationDaoRemote</span><span class="err">#</span><span class="n">DAO</span><span class="p">.</span><span class="na">ICotisationDaoRemote</span><span class="o">]</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="nl">INFO</span><span class="p">:</span><span class="w"> </span><span class="n">Portable</span><span class="w"> </span><span class="n">JNDI</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">EJB</span><span class="w"> </span><span class="n">Metier</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">java</span><span class="p">:</span><span class="n">global</span><span class="o">/</span><span class="n">pam</span><span class="o">-</span><span class="n">serveur</span><span class="o">-</span><span class="n">metier</span><span class="o">-</span><span class="n">dao</span><span class="o">-</span><span class="n">jpa</span><span class="o">-</span><span class="n">eclipselink</span><span class="o">/</span><span class="n">Metier</span><span class="o">!</span><span class="n">metier</span><span class="p">.</span><span class="na">IMetierRemote</span><span class="p">,</span><span class="w"> </span><span class="n">java</span><span class="p">:</span><span class="n">global</span><span class="o">/</span><span class="n">pam</span><span class="o">-</span><span class="n">serveur</span><span class="o">-</span><span class="n">metier</span><span class="o">-</span><span class="n">dao</span><span class="o">-</span><span class="n">jpa</span><span class="o">-</span><span class="n">eclipselink</span><span class="o">/</span><span class="n">Metier</span><span class="o">!</span><span class="n">metier</span><span class="p">.</span><span class="na">IMetierLocal</span><span class="o">]</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="nl">INFO</span><span class="p">:</span><span class="w"> </span><span class="n">Glassfish</span><span class="o">-</span><span class="n">specific</span><span class="w"> </span><span class="p">(</span><span class="n">Non</span><span class="o">-</span><span class="n">portable</span><span class="p">)</span><span class="w"> </span><span class="n">JNDI</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">EJB</span><span class="w"> </span><span class="n">Metier</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">metier</span><span class="p">.</span><span class="na">IMetierRemote</span><span class="err">#</span><span class="n">metier</span><span class="p">.</span><span class="na">IMetierRemote</span><span class="p">,</span><span class="w"> </span><span class="n">metier</span><span class="p">.</span><span class="na">IMetierRemote</span><span class="o">]</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10"></a><span class="p">...</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="nl">INFO</span><span class="p">:</span><span class="w"> </span><span class="n">Portable</span><span class="w"> </span><span class="n">JNDI</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">EJB</span><span class="w"> </span><span class="n">EmployeDao</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">java</span><span class="p">:</span><span class="n">global</span><span class="o">/</span><span class="n">pam</span><span class="o">-</span><span class="n">serveur</span><span class="o">-</span><span class="n">metier</span><span class="o">-</span><span class="n">dao</span><span class="o">-</span><span class="n">jpa</span><span class="o">-</span><span class="n">eclipselink</span><span class="o">/</span><span class="n">EmployeDao</span><span class="o">!</span><span class="n">DAO</span><span class="p">.</span><span class="na">IEmployeDaoLocal</span><span class="p">,</span><span class="w"> </span><span class="n">java</span><span class="p">:</span><span class="n">global</span><span class="o">/</span><span class="n">pam</span><span class="o">-</span><span class="n">serveur</span><span class="o">-</span><span class="n">metier</span><span class="o">-</span><span class="n">dao</span><span class="o">-</span><span class="n">jpa</span><span class="o">-</span><span class="n">eclipselink</span><span class="o">/</span><span class="n">EmployeDao</span><span class="o">!</span><span class="n">DAO</span><span class="p">.</span><span class="na">IEmployeDaoRemote</span><span class="o">]</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12"></a><span class="nl">INFO</span><span class="p">:</span><span class="w"> </span><span class="n">Glassfish</span><span class="o">-</span><span class="n">specific</span><span class="w"> </span><span class="p">(</span><span class="n">Non</span><span class="o">-</span><span class="n">portable</span><span class="p">)</span><span class="w"> </span><span class="n">JNDI</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">EJB</span><span class="w"> </span><span class="n">EmployeDao</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">DAO</span><span class="p">.</span><span class="na">IEmployeDaoRemote</span><span class="err">#</span><span class="n">DAO</span><span class="p">.</span><span class="na">IEmployeDaoRemote</span><span class="p">,</span><span class="w"> </span><span class="n">DAO</span><span class="p">.</span><span class="na">IEmployeDaoRemote</span><span class="o">]</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="nl">INFO</span><span class="p">:</span><span class="w"> </span><span class="n">pam</span><span class="o">-</span><span class="n">serveur</span><span class="o">-</span><span class="n">metier</span><span class="o">-</span><span class="n">dao</span><span class="o">-</span><span class="n">jpa</span><span class="o">-</span><span class="n">eclipselink</span><span class="w"> </span><span class="n">was</span><span class="w"> </span><span class="n">successfully</span><span class="w"> </span><span class="n">deployed</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="mi">12</span><span class="w"> </span><span class="mi">891</span><span class="w"> </span><span class="n">milliseconds</span><span class="p">.</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>linhas 31–35: a dependência da biblioteca [gf-client], que permite que um cliente Glassfish comunique com um servidor remoto,
+  </li>
+  <li>linhas 36–41: a dependência do projeto Maven do módulo EJB. Aqui, pretendemos recuperar as definições das entidades JPA e das várias interfaces, bem como a da classe de exceção [PamException],
+  </li>
+</ul>
+
+<p>Do projeto [mv-pam-openejb-eclipselink], copiamos a classe [MainRemote]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001B30000011473145345.png" width="218" height="138" style="display:inline-block; margin:4px;width:5.756cm;height:3.651cm;" class="odt-zoomable" data-zoom-src="images/10000000000001B30000011473145345.png" /></td></tr></table>
+
+<p>A classe [MainRemote] deve obter uma referência ao EJB na camada [business]. O código da classe [MainRemote] é alterado da seguinte forma:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project</span> <span style="color:#7f007f">xmlns</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot;</span> <span style="color:#7f007f">xmlns:xsi</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#7f007f">xsi:schemaLocation</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">modelVersion</span><span style="color:#008080">&gt;</span><span style="color:#000000">4.0.0</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">modelVersion</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">istia.st</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">mv-pam-client-ejb-metier-dao-eclipselink</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">1.0-SNAPSHOT</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">packaging</span><span style="color:#008080">&gt;</span><span style="color:#000000">jar</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">packaging</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">name</span><span style="color:#008080">&gt;</span><span style="color:#000000">mv-pam-client-ejb-metier-dao-eclipselink</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">name</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">url</span><span style="color:#008080">&gt;</span><span style="color:#000000">http://maven.apache.org</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">url</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">repositories</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">repository</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">url</span><span style="color:#008080">&gt;</span><span style="color:#000000">http://download.eclipse.org/rt/eclipselink/maven.repo/</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">url</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">id</span><span style="color:#008080">&gt;</span><span style="color:#000000">eclipselink</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">id</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">layout</span><span style="color:#008080">&gt;</span><span style="color:#000000">default</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">layout</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">name</span><span style="color:#008080">&gt;</span><span style="color:#000000">Repository for library Library[eclipselink]</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">name</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">repository</span><span style="color:#008080">&gt;</span><span style="color:#000000">    </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">repository</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">url</span><span style="color:#008080">&gt;</span><span style="color:#000000">http://repo1.maven.org/maven2/</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">url</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">id</span><span style="color:#008080">&gt;</span><span style="color:#000000">swing-layout</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">id</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">layout</span><span style="color:#008080">&gt;</span><span style="color:#000000">default</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">layout</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">name</span><span style="color:#008080">&gt;</span><span style="color:#000000">Repository for library Library[swing-layout]</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">name</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">repository</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">repositories</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">properties</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project.build.sourceEncoding</span><span style="color:#008080">&gt;</span><span style="color:#000000">UTF-8</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">project.build.sourceEncoding</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">properties</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">org.glassfish.appclient</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">gf-client</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">3.1.1</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span><span style="color:#000000">    </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">${project.groupId}</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">mv-pam-ejb-metier-dao-eclipselink</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">${project.version}</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">type</span><span style="color:#008080">&gt;</span><span style="color:#000000">ejb</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">type</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">org.swinglabs</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">swing-layout</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">1.0.3</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">project</span><span style="color:#008080">&gt;</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li>Linha 6: Inicialização do contexto JNDI do servidor GlassFish.
+  </li>
+  <li>linha 8: este contexto JNDI é consultado para obter uma referência à interface remota da camada [business]. De acordo com os registos do GlassFish, sabemos que a interface remota da camada [business] tem dois nomes possíveis:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content">// it&#x27;s OK - we can ask for the payslip</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    FeuilleSalaire feuilleSalaire = </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    IMetierRemote metier = </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">try</span><span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// context JNDI of Glassfish server</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      InitialContext initialContext = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> InitialContext();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// business layer instantiation</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      metier = (IMetierRemote) initialContext.lookup(</span><span style="color:#2a00ff">&quot;java:global/istia.st_mv-pam-ejb-metier-dao-eclipselink_ejb_1.0-SNAPSHOT/Metier!metier.IMetierRemote&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// wage sheet calculation</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      feuilleSalaire = metier.calculerFeuilleSalaire(args[0], nbHeuresTravaillées, nbJoursTravaillés);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    } </span><span style="font-weight:bold;color:#7f0055">catch</span><span style="color:#000000"> (PamException ex) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      System.err.println(</span><span style="color:#2a00ff">&quot;L&#x27;erreur suivante s&#x27;est produite : &quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">              + ex.getMessage());</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    } </span><span style="font-weight:bold;color:#7f0055">catch</span><span style="color:#000000"> (Exception ex) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      System.err.println(</span><span style="color:#2a00ff">&quot;L&#x27;erreur suivante s&#x27;est produite : &quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">              + ex.toString());</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+</code></pre></div>
+
+<p>Linha 1: o nome JNDI que pode ser utilizado com qualquer servidor de aplicações Java EE 6. Linha 2: o nome JNDI específico do GlassFish. No código, na linha 9, utilizamos o nome JNDI portátil.</p>
+<ul>
+  <li>O resto do código permanece inalterado
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000168000000EEEA939045.png" width="180" height="119" style="display:inline-block; margin:4px;width:4.763cm;height:3.149cm;" class="odt-zoomable" data-zoom-src="images/1000000000000168000000EEEA939045.png" /></td></tr></table>
+
+<p>Em [1], configuramos o projeto para executar a classe [MainRemote] com argumentos. Se tudo correr bem, a execução do projeto produz o seguinte resultado:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="nl">Infos</span><span class="p">:</span><span class="w"> </span><span class="n">EJB5181</span><span class="p">:</span><span class="n">Portable</span><span class="w"> </span><span class="n">JNDI</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">EJB</span><span class="w"> </span><span class="n">Metier</span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">java</span><span class="p">:</span><span class="n">global</span><span class="o">/</span><span class="n">istia</span><span class="p">.</span><span class="na">st_mv</span><span class="o">-</span><span class="n">pam</span><span class="o">-</span><span class="n">ejb</span><span class="o">-</span><span class="n">metier</span><span class="o">-</span><span class="n">dao</span><span class="o">-</span><span class="n">eclipselink_ejb_1</span><span class="mf">.0</span><span class="o">-</span><span class="n">SNAPSHOT</span><span class="o">/</span><span class="n">Metier</span><span class="o">!</span><span class="n">metier</span><span class="p">.</span><span class="na">IMetierLocal</span><span class="p">,</span><span class="w"> </span><span class="n">java</span><span class="p">:</span><span class="n">global</span><span class="o">/</span><span class="n">istia</span><span class="p">.</span><span class="na">st_mv</span><span class="o">-</span><span class="n">pam</span><span class="o">-</span><span class="n">ejb</span><span class="o">-</span><span class="n">metier</span><span class="o">-</span><span class="n">dao</span><span class="o">-</span><span class="n">eclipselink_ejb_1</span><span class="mf">.0</span><span class="o">-</span><span class="n">SNAPSHOT</span><span class="o">/</span><span class="n">Metier</span><span class="o">!</span><span class="n">metier</span><span class="p">.</span><span class="na">IMetierRemote</span><span class="o">]</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="nl">Infos</span><span class="p">:</span><span class="w"> </span><span class="n">EJB5182</span><span class="p">:</span><span class="n">Glassfish</span><span class="o">-</span><span class="n">specific</span><span class="w"> </span><span class="p">(</span><span class="n">Non</span><span class="o">-</span><span class="n">portable</span><span class="p">)</span><span class="w"> </span><span class="n">JNDI</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">EJB</span><span class="w"> </span><span class="n">Metier</span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">metier</span><span class="p">.</span><span class="na">IMetierRemote</span><span class="err">#</span><span class="n">metier</span><span class="p">.</span><span class="na">IMetierRemote</span><span class="p">,</span><span class="w"> </span><span class="n">metier</span><span class="p">.</span><span class="na">IMetierRemote</span><span class="o">]</span>
+</code></pre></div></td></tr></table></div>
+<p>Se for introduzido um número de segurança social incorreto nas propriedades, obtém-se o seguinte resultado:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span>
+<span class="normal"><a href="#__codelineno-3-12">12</a></span>
+<span class="normal"><a href="#__codelineno-3-13">13</a></span>
+<span class="normal"><a href="#__codelineno-3-14">14</a></span>
+<span class="normal"><a href="#__codelineno-3-15">15</a></span>
+<span class="normal"><a href="#__codelineno-3-16">16</a></span>
+<span class="normal"><a href="#__codelineno-3-17">17</a></span>
+<span class="normal"><a href="#__codelineno-3-18">18</a></span>
+<span class="normal"><a href="#__codelineno-3-19">19</a></span>
+<span class="normal"><a href="#__codelineno-3-20">20</a></span>
+<span class="normal"><a href="#__codelineno-3-21">21</a></span>
+<span class="normal"><a href="#__codelineno-3-22">22</a></span>
+<span class="normal"><a href="#__codelineno-3-23">23</a></span>
+<span class="normal"><a href="#__codelineno-3-24">24</a></span>
+<span class="normal"><a href="#__codelineno-3-25">25</a></span>
+<span class="normal"><a href="#__codelineno-3-26">26</a></span>
+<span class="normal"><a href="#__codelineno-3-27">27</a></span>
+<span class="normal"><a href="#__codelineno-3-28">28</a></span>
+<span class="normal"><a href="#__codelineno-3-29">29</a></span>
+<span class="normal"><a href="#__codelineno-3-30">30</a></span>
+<span class="normal"><a href="#__codelineno-3-31">31</a></span>
+<span class="normal"><a href="#__codelineno-3-32">32</a></span>
+<span class="normal"><a href="#__codelineno-3-33">33</a></span>
+<span class="normal"><a href="#__codelineno-3-34">34</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>run:
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>Valeurs saisies :
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a>N° de sécurité sociale de l&#39;employé : 254104940426058
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a>Nombre d&#39;heures travaillées : 150
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a>Nombre de jours travaillés : 20
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a>Informations Employé : 
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a>Nom : Jouveinal
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a>Prénom : Marie
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a>Adresse : 5 rue des oiseaux
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a>Ville : St Corentin
+<a id="__codelineno-3-12" name="__codelineno-3-12"></a>Code Postal : 49203
+<a id="__codelineno-3-13" name="__codelineno-3-13"></a>Indice : 2
+<a id="__codelineno-3-14" name="__codelineno-3-14"></a>
+<a id="__codelineno-3-15" name="__codelineno-3-15"></a>Informations Cotisations : 
+<a id="__codelineno-3-16" name="__codelineno-3-16"></a>CSGRDS : 3.49 %
+<a id="__codelineno-3-17" name="__codelineno-3-17"></a>CSGD : 6.15 %
+<a id="__codelineno-3-18" name="__codelineno-3-18"></a>Retraite : 7.88 %
+<a id="__codelineno-3-19" name="__codelineno-3-19"></a>Sécurité sociale : 9.39 %
+<a id="__codelineno-3-20" name="__codelineno-3-20"></a>
+<a id="__codelineno-3-21" name="__codelineno-3-21"></a>Informations Indemnités : 
+<a id="__codelineno-3-22" name="__codelineno-3-22"></a>Salaire horaire : 2.1 euro
+<a id="__codelineno-3-23" name="__codelineno-3-23"></a>Entretien/jour : 2.1 euro
+<a id="__codelineno-3-24" name="__codelineno-3-24"></a>Repas/jour : 3.1 euro
+<a id="__codelineno-3-25" name="__codelineno-3-25"></a>Congés Payés : 15.0 %
+<a id="__codelineno-3-26" name="__codelineno-3-26"></a>
+<a id="__codelineno-3-27" name="__codelineno-3-27"></a>Informations Salaire : 
+<a id="__codelineno-3-28" name="__codelineno-3-28"></a>Salaire de base : 362.25 euro
+<a id="__codelineno-3-29" name="__codelineno-3-29"></a>Cotisations sociales : 97.48 euro
+<a id="__codelineno-3-30" name="__codelineno-3-30"></a>Indemnités d&#39;entretien : 42.0 euro
+<a id="__codelineno-3-31" name="__codelineno-3-31"></a>Indemnités de repas : 62.0 euro
+<a id="__codelineno-3-32" name="__codelineno-3-32"></a>Salaire net : 368.77 euro
+<a id="__codelineno-3-33" name="__codelineno-3-33"></a>
+<a id="__codelineno-3-34" name="__codelineno-3-34"></a>BUILD SUCCESSFUL (total time: 2 seconds)
+</code></pre></div></td></tr></table></div>
+<p><a id="refheading87507112820228"></a></p>
+<h2 id="73-consola-do-cliente-versao-2">7.3. <span style="color: #4f81bd">Consola do cliente - versão 2</span></h2>
+<p>Nas versões anteriores, o ambiente JNDI do servidor Glassfish era configurado utilizando um ficheiro [jndi.properties] localizado algures nos arquivos do projeto. O seu conteúdo padrão é o seguinte:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
+<span class="normal"><a href="#__codelineno-4-2">2</a></span>
+<span class="normal"><a href="#__codelineno-4-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>run:
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>L&#39;erreur suivante s&#39;est produite : L&#39;employé de n°[254104940426058x] est introuvable
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a>BUILD SUCCESSFUL (total time: 2 seconds)
+</code></pre></div></td></tr></table></div>
+<p>As linhas 7 e 8 especificam a máquina do serviço JNDI e a sua porta de escuta. Este ficheiro não permite consultar um servidor JNDI que não seja <em>o localhost</em> ou que esteja a ser executado numa porta diferente da porta <em>3700</em>. Se pretender alterar estas duas definições, pode criar o seu próprio ficheiro [jndi.properties] ou utilizar uma configuração Spring. Iremos demonstrar esta última técnica.</p>
+<p>Começamos por criar um novo projeto com base no projeto inicial [pam-client-metier-dao-jpa-eclipselink].</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000052B000000F5B9DEAA47.png" width="662" height="122" style="display:inline-block; margin:4px;width:17.503cm;height:3.24cm;" class="odt-zoomable" data-zoom-src="images/100000000000052B000000F5B9DEAA47.png" /></td></tr></table>
+
+<ul>
+  <li>Em [1], o novo projeto
+  </li>
+  <li>em [2], o ficheiro de configuração do Spring [spring-config-client.xml]. O seu conteúdo é o seguinte:
+  </li>
+</ul>
+
+<p>O ficheiro de configuração do Spring é o seguinte:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-markdown">
+<span class="odt-code-line"><span class="odt-code-line-content"># accès JNDI à Sun Application Server</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">java.naming.factory.initial=</span><span style="color:#2a00ff">com.sun.enterprise.naming.SerialInitContextFactory</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">java.naming.factory.url.pkgs=</span><span style="color:#2a00ff">com.sun.enterprise.naming</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Required to add a javax.naming.spi.StateFactory for CosNaming that</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># supports dynamic RMI-IIOP.</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">java.naming.factory.state=</span><span style="color:#2a00ff">com.sun.corba.ee.impl.presentation.rmi.JNDIStateFactoryImpl</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">org.omg.CORBA.ORBInitialHost=</span><span style="color:#2a00ff">localhost</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">org.omg.CORBA.ORBInitialPort=</span><span style="color:#2a00ff">3700</span></span></span>
+</code></pre></div>
+
+<p>Aqui estamos a utilizar uma tag &lt;jee&gt; (linha 14) introduzida no Spring 2.0. A utilização desta tag requer a definição do esquema ao qual pertence, linhas 4, 10 e 11.</p>
+<ul>
+  <li>Linha 14: A tag &lt;jee:jndi-lookup&gt; é utilizada para obter uma referência de objeto a partir de um serviço JNDI. Aqui, associamos o bean denominado «metier» ao recurso JNDI associado ao EJB [Metier]. O nome JNDI utilizado aqui é o nome portátil (Java EE 6) do EJB.
+  </li>
+  <li>O conteúdo do ficheiro [jndi.properties] torna-se o conteúdo da tag &lt;jee:environment&gt; (linha 15), que é utilizada para definir os parâmetros de ligação para o serviço JNDI.
+  </li>
+</ul>
+
+<p>A classe principal [MainRemote] é alterada da seguinte forma:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#800080">&lt;beans</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">xmlns</span><span style="color:#800080">=&quot;</span><span style="color:#000080">http://www.springframework.org/schema/beans</span><span style="color:#800080">&quot;</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">xmlns:xsi</span><span style="color:#800080">=&quot;</span><span style="color:#000080">http://www.w3.org/2001/XMLSchema-instance</span><span style="color:#800080">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008080">       </span><span style="color:#808000">xmlns:tx</span><span style="color:#800080">=&quot;</span><span style="color:#000080">http://www.springframework.org/schema/tx</span><span style="color:#800080">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008080">       </span><span style="color:#808000">xmlns:jee</span><span style="color:#800080">=&quot;</span><span style="color:#000080">http://www.springframework.org/schema/jee</span><span style="color:#800080">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008080">       </span><span style="color:#808000">xsi:schemaLocation</span><span style="color:#800080">=&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008080">       </span><span style="color:#0000ff">http://www.springframework.org/schema/beans</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008080">       </span><span style="color:#0000ff">http://www.springframework.org/schema/beans/spring-beans-2.0.xsd</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008080">       </span><span style="color:#0000ff">http://www.springframework.org/schema/tx</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008080">       </span><span style="color:#0000ff">http://www.springframework.org/schema/tx/spring-tx-2.0.xsd</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008080">       </span><span style="color:#0000ff">http://www.springframework.org/schema/jee</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008080">       </span><span style="color:#0000ff">http://www.springframework.org/schema/jee/spring-jee-2.0.xsd</span><span style="color:#800080">&quot;&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">&lt;!-- business --&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#800080">&lt;jee:jndi-lookup</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">id</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">metier</span><span style="color:#800080">&quot;</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">jndi-name</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">java:global/istia.st_mv-pam-ejb-metier-dao-eclipselink_ejb_1.0-SNAPSHOT/Metier!metier.IMetierRemote</span><span style="color:#800080">&quot;&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#800080">&lt;jee:environment&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      java.naming.factory.initial=com.sun.enterprise.naming.SerialInitContextFactory</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      java.naming.factory.url.pkgs=com.sun.enterprise.naming</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      java.naming.factory.state=com.sun.corba.ee.impl.presentation.rmi.JNDIStateFactoryImpl</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      org.omg.CORBA.ORBInitialHost=localhost</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      org.omg.CORBA.ORBInitialPort=3700</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#800080">&lt;/jee:environment&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#800080">&lt;/jee:jndi-lookup&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;/beans&gt;</span></span>
+</code></pre></div>
+
+<p><span style="color: #000000">Linhas 7–8: Solicita-se ao Spring a referência do tipo [IMetierRemote] na camada [business]. Esta solução confere flexibilidade à nossa arquitetura. De facto, se o EJB na camada [business] se tornasse local — ou seja, executado na mesma JVM que o nosso cliente [MainRemote] —, o código do cliente permaneceria inalterado. Apenas o conteúdo do ficheiro [spring-config-client.xml] mudaria. Teríamos então uma configuração semelhante à arquitetura Spring/JPA discutida na Secção</span><a href="#console-spring-jpa"><u><span style="color: #0563c1"> 5.11</span></u></a><span style="color: #000000">.</span></p>
+<p><span style="color: #000000">Convidamos os leitores a testar esta nova versão.</span></p>
+<p><a id="refheading87513112820228"></a></p>
+<h2 id="74-o-cliente-swing">7.4. <span style="color: #4f81bd">O Cliente Swing</span></h2>
+<p>Vamos agora criar o cliente <em>Swing</em> para a nossa aplicação cliente/servidor EJB.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001C3000000AE156E2FE1.png" width="226" height="87" style="display:inline-block; margin:4px;width:5.967cm;height:2.302cm;" class="odt-zoomable" data-zoom-src="images/10000000000001C3000000AE156E2FE1.png" /></td></tr></table>
+
+<p>O ficheiro [pom.xml] deve incluir as dependências necessárias para aplicações Swing:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-5-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-5-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-5-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-5-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-5-10">10</a></span>
+<span class="normal"><a href="#__codelineno-5-11">11</a></span>
+<span class="normal"><a href="#__codelineno-5-12">12</a></span>
+<span class="normal"><a href="#__codelineno-5-13">13</a></span>
+<span class="normal"><a href="#__codelineno-5-14">14</a></span>
+<span class="normal"><a href="#__codelineno-5-15">15</a></span>
+<span class="normal"><a href="#__codelineno-5-16">16</a></span>
+<span class="normal"><a href="#__codelineno-5-17">17</a></span>
+<span class="normal"><a href="#__codelineno-5-18">18</a></span>
+<span class="normal"><a href="#__codelineno-5-19">19</a></span>
+<span class="normal"><a href="#__codelineno-5-20">20</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="p">...</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="w">     </span><span class="c1">// it&#39;s okay - we can ask for the payslip</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="w">    </span><span class="n">FeuilleSalaire</span><span class="w"> </span><span class="n">feuilleSalaire</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="w">    </span><span class="n">IMetierRemote</span><span class="w"> </span><span class="n">metier</span><span class="o">=</span><span class="kc">null</span><span class="p">;</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="w">       </span><span class="c1">// instantiation layer [metier]</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="w">      </span><span class="n">ApplicationContext</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ClassPathXmlApplicationContext</span><span class="p">(</span><span class="s">&quot;spring-config-client.xml&quot;</span><span class="p">);</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="w">      </span><span class="n">metier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">IMetierRemote</span><span class="p">)</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="na">getBean</span><span class="p">(</span><span class="s">&quot;metier&quot;</span><span class="p">);</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="w">       </span><span class="c1">// wage sheet calculation</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10"></a><span class="w">      </span><span class="n">feuilleSalaire</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">metier</span><span class="p">.</span><span class="na">calculerFeuilleSalaire</span><span class="p">(</span><span class="n">args</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="n">nbHeuresTravaillées</span><span class="p">,</span><span class="w"> </span><span class="n">nbJoursTravaillés</span><span class="p">);</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">PamException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12"></a><span class="w">      </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;L&#39;erreur suivante s&#39;est produite : &quot;</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13"></a><span class="w">              </span><span class="o">+</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14"></a><span class="w">      </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16"></a><span class="w">      </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;L&#39;erreur suivante s&#39;est produite : &quot;</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17"></a><span class="w">              </span><span class="o">+</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="na">toString</span><span class="p">());</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18"></a><span class="w">      </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20"></a><span class="w">    </span><span class="p">...</span>
+</code></pre></div></td></tr></table></div>
+<p>Acima, a classe [PamJFrame] foi originalmente escrita para ser executada num ambiente Spring/JPA:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005540000010AEE65C792.png" width="680" height="133" style="display:inline-block; margin:4px;width:17.999cm;height:3.51cm;" class="odt-zoomable" data-zoom-src="images/10000000000005540000010AEE65C792.png" /></td></tr></table>
+
+<p>Agora, esta classe deve tornar-se o cliente remoto de um EJB implementado no servidor Glassfish.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004F80000011639F3F420.png" width="636" height="139" style="display:inline-block; margin:4px;width:16.828cm;height:3.678cm;" class="odt-zoomable" data-zoom-src="images/10000000000004F80000011639F3F420.png" /></td></tr></table>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<p><strong>Exercício prático</strong>: Seguindo o exemplo do cliente de consola [ui.console.MainRemote] no projeto, modifique a forma como o método [doMyInit] (ver Secção<a href="#client-swing-domyinit"><u><span style="color: #0563c1"> 5.12.4</span></u></a>) na classe [PamJFrame] é utilizado para obter uma referência à camada [business], que agora é remota.</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Este curso-tutorial escrito por <strong>Serge Tahé</strong> é disponibilizado ao público de acordo com os termos da
+        <em>Licença Creative Commons Atribuição – Sem uso comercial –
+        Partilha nas mesmas condições 3.0 não adaptada</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
