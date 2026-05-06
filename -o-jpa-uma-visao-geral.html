@@ -1098,8 +1098,8 @@
 
 
 
-<p><a id="annexes"></a>
-<a id="refheading2816911991350288"></a></p>
+<p><a id="refheading2816911991350288"></a>
+<a id="annexes"></a></p>
 <h1 id="4-o-jpa-uma-visao-geral">4. <span style="color: #365f91">o JPA: Uma visão geral</span></h1>
 <p>O nosso objetivo é apresentar a JPA (Java Persistence API) com alguns exemplos. A JPA é abordada no curso:</p>
 <ul>
@@ -1115,8 +1115,8 @@
 <p>A camada [DAO] interage com a especificação JPA. Independentemente do produto que a implementa, a interface da camada JPA apresentada à camada [DAO] permanece a mesma. A seguir, apresentamos alguns exemplos retirados de [<strong>ref1</strong>] que nos ajudarão a construir a nossa própria camada JPA.</p>
 <p><a id="refheading2816951991350288"></a></p>
 <h2 id="42-jpa-exemplos">4.2. <span style="color: #4f81bd">JPA - Exemplos</span></h2>
-<p><a id="ex1-hb-personne"></a>
-<a id="refheading2816971991350288"></a></p>
+<p><a id="refheading2816971991350288"></a>
+<a id="ex1-hb-personne"></a></p>
 <h3 id="421-exemplo-1-representacao-de-objeto-de-uma-unica-tabela">4.2.1. <span style="color: #4f81bd">Exemplo 1 - Representação de objeto de uma única tabela</span></h3>
 <p><a id="refheading2816991991350288"></a></p>
 <h4 id="4211-a-tabela-person">4.2.1.1. <span style="color: #4f81bd">A tabela [person]</span></h4>
@@ -1742,8 +1742,8 @@
   </li>
 </ul>
 
-<p><a id="jpql"></a>
-<a id="refheading2817111991350288"></a></p>
+<p><a id="refheading2817111991350288"></a>
+<a id="jpql"></a></p>
 <h2 id="44-s-jpql">4.4. <span style="color: #4f81bd">s (JPQL)</span></h2>
 <p>JPQL (Java Persistence Query Language) é a linguagem de consulta da camada JPA. A linguagem JPQL é semelhante à linguagem SQL utilizada em bases de dados. Enquanto o SQL trabalha com tabelas, o JPQL trabalha com os objetos que representam essas tabelas. Iremos examinar um exemplo dentro da seguinte arquitetura:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000446000000B3FE0C69AA.png" width="547" height="89" style="display:inline-block; margin:4px;width:14.473cm;height:2.367cm;" class="odt-zoomable" data-zoom-src="images/1000000000000446000000B3FE0C69AA.png" /></td></tr></table>
@@ -1832,8 +1832,8 @@
 </code></pre></div>
 <p>Se uma linha na tabela [RV] tiver o valor (DAY1, SLOT_ID1) para as colunas (DAY, SLOT_ID), este valor não pode aparecer em mais nenhum outro local. Caso contrário, isso significaria que foram marcadas duas consultas ao mesmo tempo para o mesmo médico. Do ponto de vista da programação Java, o controlador JDBC da base de dados lança uma <em>SQLException</em> quando isto ocorre.</p>
 <p>A linha <em>com ID</em> igual a 3 (ver [1] acima) significa que foi marcada uma consulta para o horário n.º 20 e o cliente n.º 4 em 23/08/2006. A tabela [SLOTS] indica-nos que o horário n.º 20 corresponde ao intervalo horário das 16h20 às 16h40 e pertence à médica n.º 1 (Sra. Marie PELISSIER). A tabela [CLIENTS] indica-nos que o cliente n.º 4 é a Sra. Brigitte BISTROU.</p>
-<p><a id="refheading73516604163464"></a>
-<a id="creation-bd1"></a></p>
+<p><a id="creation-bd1"></a>
+<a id="refheading73516604163464"></a></p>
 <h3 id="445-gerar-a-base-de-dados">4.4.5. <span style="color: #4f81bd">Gerar a base de dados</span></h3>
 <p>Para criar as tabelas e preenchê-las, pode utilizar o script [dbrdvmedecins2.sql]. Com o [WampServer], pode proceder da seguinte forma:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000398000001CEFFA63581.png" width="460" height="231" style="display:inline-block; margin:4px;width:12.171cm;height:6.112cm;" class="odt-zoomable" data-zoom-src="images/1000000000000398000001CEFFA63581.png" /></td></tr></table>
@@ -1880,15 +1880,15 @@
 </ul>
 
 <p>Não voltaremos a esta base de dados. No entanto, convidamos o leitor a acompanhar a sua evolução ao longo dos programas, especialmente quando as coisas não funcionam.</p>
-<p><a id="generationautomatique"></a>
-<a id="refheading73522604163464"></a></p>
+<p><a id="refheading73522604163464"></a>
+<a id="generationautomatique"></a></p>
 <h3 id="446-a-camada-jpa">4.4.6. <span style="color: #4f81bd">A camada [JPA]</span></h3>
 <p>Voltemos à arquitetura do exemplo:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000043F000000A71F2E4E01.png" width="544" height="83" style="display:inline-block; margin:4px;width:14.381cm;height:2.208cm;" class="odt-zoomable" data-zoom-src="images/100000000000043F000000A71F2E4E01.png" /></td></tr></table>
 
 <p>Estamos agora a compilar o projeto Maven para a camada [JPA].</p>
-<p><a id="maven-ejb-dao"></a>
-<a id="refheading74289604163464"></a></p>
+<p><a id="refheading74289604163464"></a>
+<a id="maven-ejb-dao"></a></p>
 <h3 id="447-o-projeto-netbeans">4.4.7. <span style="color: #4f81bd">O projeto NetBeans</span></h3>
 <p>Eis como fica:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004AD0000015C64A1FE16.png" width="599" height="174" style="display:inline-block; margin:4px;width:15.836cm;height:4.604cm;" class="odt-zoomable" data-zoom-src="images/10000000000004AD0000015C64A1FE16.png" /></td></tr></table>
@@ -1913,8 +1913,8 @@
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000044D000000AAAB546FB7.png" width="551" height="85" style="display:inline-block; margin:4px;width:14.566cm;height:2.249cm;" class="odt-zoomable" data-zoom-src="images/100000000000044D000000AAAB546FB7.png" /></td></tr></table>
 
 <p>Com o NetBeans, é possível gerar automaticamente a camada [JPA]. É útil familiarizar-se com estes métodos de geração automática, pois o código gerado fornece informações valiosas sobre como escrever entidades JPA.</p>
-<p><a id="refheading74293604163464"></a>
-<a id="connexionnetbeans"></a></p>
+<p><a id="connexionnetbeans"></a>
+<a id="refheading74293604163464"></a></p>
 <h3 id="449-criar-uma-ligacao-do-netbeans-a-base-de-dados">4.4.9. <span style="color: #4f81bd">Criar uma ligação do NetBeans à base de dados</span></h3>
 <ul>
   <li>Inicie o SGBD MySQL 5 para que a base de dados fique disponível,
