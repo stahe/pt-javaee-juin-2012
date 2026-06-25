@@ -12,13 +12,13 @@
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/pt-javaee-juin-2012/versao-8-portar-a-aplicacao-para-um-ambiente-spring--tomcat.html">
+        <link rel="canonical" href="https://stahe.github.io/pt-javaee-juin-2012/arquitetura-de-uma-aplicacao-java-em-camadas.html">
       
       
-        <link rel="prev" href="versao-7---aplicacao-web-pam-com-multiplas-vistasmultiplas-paginas.html">
+        <link rel="prev" href="introducao.html">
       
       
-        <link rel="next" href="versao-9-implementacao-da-camada-web-com-o-primefaces.html">
+        <link rel="next" href="as-ferramentas-do-documento.html">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>13. Versão 8: Portar a aplicação para um ambiente Spring / Tomcat - Introdução ao Java EE com o IDE NetBeans e o servidor de aplicações GlassFish</title>
+        <title>2. Arquitetura de uma aplicação Java em camadas - Introdução ao Java EE com o IDE NetBeans e o servidor de aplicações GlassFish</title>
       
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#13-versao-8-portar-a-aplicacao-para-um-ambiente-spring-tomcat" class="md-skip">
+        <a href="#2-arquitetura-de-uma-aplicacao-java-em-camadas" class="md-skip">
           Skip to content
         </a>
       
@@ -128,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              13. Versão 8: Portar a aplicação para um ambiente Spring / Tomcat
+              2. Arquitetura de uma aplicação Java em camadas
             
           </span>
         </div>
@@ -327,17 +329,54 @@
       
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="arquitetura-em-camadas-de-uma-aplicacao-java.html" class="md-nav__link">
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="arquitetura-de-uma-aplicacao-java-em-camadas.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. Arquitetura em camadas de uma aplicação Java
+    2. Arquitetura de uma aplicação Java em camadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="as-ferramentas-do-documento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. As ferramentas do documento
   
 
     
@@ -357,41 +396,14 @@
   
   
     <li class="md-nav__item">
-      <a href="ferramentas-utilizadas-neste-documento.html" class="md-nav__link">
+      <a href="--resumo.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3. Ferramentas utilizadas neste documento
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="-o-jpa-uma-visao-geral.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    4.  o JPA: Uma visão geral
+    4.  : resumo
   
 
     
@@ -465,14 +477,14 @@
   
   
     <li class="md-nav__item">
-      <a href="versao-3-portar-a-aplicacao-pam-para-um-servidor-de-aplicacoes-glassfish.html" class="md-nav__link">
+      <a href="versao-3-portabilidade-da-aplicacao-pam-para-um-servidor-de-aplicacoes-glassfish.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    7. Versão 3: Portar a aplicação PAM para um servidor de aplicações GlassFish
+    7. Versão 3: Portabilidade da aplicação PAM para um servidor de aplicações Glassfish
   
 
     
@@ -492,14 +504,14 @@
   
   
     <li class="md-nav__item">
-      <a href="versao-4---clienteservidor-numa-arquitetura-de-servicos-web.html" class="md-nav__link">
+      <a href="versao-4---clienteservidor-numa-arquitetura-de-servico-web.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    8. Versão 4 – Cliente/Servidor numa arquitetura de serviços Web
+    8. Versão 4 – cliente/servidor numa arquitetura de serviço web
   
 
     
@@ -573,14 +585,14 @@
   
   
     <li class="md-nav__item">
-      <a href="versao-6---integracao-da-camada-web-numa-arquitetura-jsfejb-de-tres-camadas.html" class="md-nav__link">
+      <a href="versao-6---integracao-da-camada-web-numa-arquitetura-de-3-camadas-jsf--ejb.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    11. Versão 6 - Integração da camada web numa arquitetura JSF/EJB de três camadas
+    11. Versão 6 - Integração da camada web numa arquitetura de 3 camadas JSF / EJB
   
 
     
@@ -600,14 +612,14 @@
   
   
     <li class="md-nav__item">
-      <a href="versao-7---aplicacao-web-pam-com-multiplas-vistasmultiplas-paginas.html" class="md-nav__link">
+      <a href="versao-7---aplicacao-web-pam-com-multiplas-vistas--multiplas-paginas.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    12. Versão 7 - Aplicação Web PAM com múltiplas vistas/múltiplas páginas
+    12. Versão 7 - Aplicação web PAM com múltiplas vistas / múltiplas páginas
   
 
     
@@ -616,43 +628,6 @@
   
 
       </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-      <a href="versao-8-portar-a-aplicacao-para-um-ambiente-spring--tomcat.html" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    13. Versão 8: Portar a aplicação para um ambiente Spring / Tomcat
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
     </li>
   
 
@@ -664,14 +639,41 @@
   
   
     <li class="md-nav__item">
-      <a href="versao-9-implementacao-da-camada-web-com-o-primefaces.html" class="md-nav__link">
+      <a href="versao-8-portabilidade-da-aplicacao-para-um-ambiente-spring--tomcat.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    14. Versão 9: Implementação da camada web com o PrimeFaces
+    13. Versão 8: Portabilidade da aplicação para um ambiente Spring / Tomcat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="versao-9-implementacao-da-camada-web-com-primefaces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Versão 9: Implementação da camada web com Primefaces
   
 
     
@@ -701,46 +703,82 @@
 
 
 
-<p><a id="refheading344871813040411"></a></p>
-<h1 id="13-versao-8-portar-a-aplicacao-para-um-ambiente-spring-tomcat">13. <span style="color: #365f91">Versão 8: Portar a aplicação para um ambiente Spring / Tomcat</span></h1>
-<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
-<p><strong>Pergunta</strong><span style="color: #000000">: Seguindo o exemplo «Aplicação de exemplo – 02: rdvmedecins-jsf2-spring» de [</span><a href="https://stahe.github.io/pt-jsf2-pf-pfm-juin-2012/"><u><span style="color: #0563c1">ref3</span></u></a><span style="color: #000000">], porte a aplicação anterior para um ambiente Spring/Tomcat/Hibernate.</span></p>
-<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000F000000045E51CB947.png" width="168" height="48" style="display:inline-block; margin:4px;width:4.45cm;height:1.279cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F000000045E51CB947.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p><span id="architecture-en-couches" name="architecture-en-couches" class="odt-bookmark-anchor"></span>
+<span id="refheading87347112820228" name="refheading87347112820228" class="odt-bookmark-anchor"></span></p>
+<h1 id="2-arquitetura-de-uma-aplicacao-java-em-camadas">2. <span style="color: #365f91">Arquitetura de uma aplicação Java em camadas</span></h1>
+<p>Uma aplicação Java é frequentemente dividida em camadas, cada uma com uma função bem definida. Consideremos uma arquitetura comum, a de três camadas:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006E80000011C9BFD876E.png" width="680" height="109" style="display:inline-block; margin:4px;width:17.999cm;height:2.891cm;" class="odt-zoomable" data-zoom-src="images/10000000000006E80000011C9BFD876E.png" /></td></tr></table>
 
-<p><span style="color: #000000">A nova aplicação web é [mv-pam-jsf2-spring-multipages]. A interface web permanece inalterada:</span></p>
-<p><img src="images/10000000000002200000011E684A0FF3.png" width="381" height="200" style="width:10.081cm;height:5.3cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002200000011E684A0FF3.png" /></p>
-<p><span style="color: #000000">Eis uma abordagem possível:</span></p>
 <ul>
-  <li><span style="color: #000000">criar um projeto Maven do tipo [Aplicação Java] com o nome [mv-pam-spring-metier],</span>
+  <li>A camada [1], aqui designada por [ui] (Interface do Utilizador), é a camada que interage com o utilizador, através de uma interface gráfica Swing, de uma interface de consola ou de uma interface web. A sua função é fornecer dados provenientes do utilizador à camada [2] ou apresentar ao utilizador os dados fornecidos pela camada [2].
   </li>
-  <li><span style="color: #000000">adicionar as dependências necessárias,</span>
+  <li>A camada [2], aqui designada por [metier], é a camada que aplica as regras ditas de negócio, c.a.d. a lógica específica da aplicação, sem se preocupar com a origem dos dados que lhe são fornecidos, nem com o destino dos resultados que produz.
   </li>
-  <li><span style="color: #000000">copie os elementos do projeto EJB anterior para o novo projeto Spring,</span>
-  </li>
-  <li><span style="color: #000000">corrija quaisquer erros que surjam no projeto Spring,</span>
-  </li>
-  <li><span style="color: #000000">criar o ficheiro [persistence.xml] que configura a camada JPA,</span>
-  </li>
-  <li><span style="color: #000000">criar o ficheiro de configuração Spring. Nesta altura, o projeto [mv-pam-spring-metier] deverá estar correto. Imagine um teste JUnit que comprove isso,</span>
-  </li>
-  <li><span style="color: #000000">criar um projeto Maven do tipo [Aplicação Web],</span>
-  </li>
-  <li><span style="color: #000000">adicionar as dependências necessárias (JSF e a camada [business]),</span>
-  </li>
-  <li><span style="color: #000000">copie os elementos do projeto JSF/EJB da versão anterior para o novo projeto JSF/Spring,</span>
-  </li>
-  <li><span style="color: #000000">corrija quaisquer erros que surjam,</span>
-  </li>
-  <li><span style="color: #000000">copie o ficheiro de configuração do Spring do projeto [mv-pam-spring-metier] para o projeto web,</span>
-  </li>
-  <li><span style="color: #000000">adicionar o código ao bean [ApplicationData] para instanciar os beans Spring,</span>
-  </li>
-  <li><span style="color: #000000">preencher o ficheiro de configuração [faces-config.xml],</span>
-  </li>
-  <li><span style="color: #000000">Teste a aplicação web.</span>
+  <li>A camada [3], aqui designada por [DAO] (Data Access Object), é a camada que fornece à camada [2] dados pré-registados (ficheiros, bases de dados, ...) e que grava alguns dos resultados fornecidos pela camada [2].
   </li>
 </ul>
+
+<p>Existem várias possibilidades para implementar a camada [DAO]. Vejamos algumas delas:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000074E000001438203730E.png" width="680" height="117" style="display:inline-block; margin:4px;width:17.999cm;height:3.108cm;" class="odt-zoomable" data-zoom-src="images/100000000000074E000001438203730E.png" /></td></tr></table>
+
+<p>A camada [JDBC] acima referida é a camada padrão utilizada em Java para aceder a bases de dados. Ela isola a camada [DAO] da camada SGBD, que gere a base de dados. Teoricamente, é possível alterar a camada SGBD sem alterar o código da camada [DAO]. Apesar desta vantagem, a camada API JDBC apresenta algumas desvantagens:</p>
+<ul>
+  <li>todas as operações na camada SGBD são suscetíveis de lançar a exceção controlada (checked) SQLException. Isto obriga o código chamador (a camada [DAO], neste caso) a envolver essas operações em blocos try/catch, tornando assim o código bastante pesado.
+  </li>
+  <li>a camada [DAO] não é totalmente independente da SGBD. Estas possuem, por exemplo, métodos próprios relativos à geração automática de valores de chaves primárias que a camada [DAO] não pode ignorar. Assim, ao inserir um registo:
+    <ul>
+      <li>com o Oracle, a camada [DAO] tem de obter primeiro um valor para a chave primária do registo e, em seguida, inseri-lo.
+      </li>
+      <li>com o SQL Server, a camada [DAO] insere o registo, ao qual é atribuído automaticamente um valor de chave primária pela camada SGBD, valor esse que é devolvido à camada [DAO].
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>Estas diferenças podem ser eliminadas através da utilização de procedimentos armazenados. No exemplo anterior, a camada [DAO] chamará um procedimento armazenado no Oracle ou no SQL Server, que terá em conta as particularidades do SGBD. Estas particularidades ficarão ocultas na camada [DAO]. No entanto, embora a alteração do SGBD não implique reescrever a camada [DAO], implica, ainda assim, reescrever os procedimentos armazenados. Isto pode não ser considerado um obstáculo insuperável.</p>
+<p>Foram envidados múltiplos esforços para isolar a camada [DAO] dos aspetos proprietários da SGBD. Uma solução que tem tido um verdadeiro sucesso nesta área nos últimos anos é a <strong>do Hibernate</strong>:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000074F0000011BD92904A5.png" width="680" height="103" style="display:inline-block; margin:4px;width:17.999cm;height:2.722cm;" class="odt-zoomable" data-zoom-src="images/100000000000074F0000011BD92904A5.png" /></td></tr></table>
+
+<p>A camada [Hibernate] situa-se entre a camada [DAO], escrita pelo programador, e a camada [JDBC]. O Hibernate é um ORM (Object Relational Mapper), uma ferramenta que faz a ponte entre o mundo relacional das bases de dados e o dos objetos manipulados pelo Java. O programador da camada [DAO] já não vê a camada [JDBC] nem as tabelas da base de dados cujo conteúdo pretende explorar. Vê apenas a representação objeto da base de dados, representação essa fornecida pela camada [Hibernate]. A ligação entre as tabelas da base de dados e os objetos manipulados pela camada [DAO] é estabelecida principalmente de duas formas:</p>
+<ul>
+  <li>através de ficheiros de configuração do tipo XML
+  </li>
+  <li>através de anotações Java no código, técnica disponível apenas a partir da versão 1.5 da camada JDK
+  </li>
+</ul>
+
+<p>A camada [Hibernate] é uma camada de abstração que se pretende ser o mais transparente possível. O ideal é que o programador da camada [DAO] possa ignorar completamente que está a trabalhar com uma base de dados. Isto é possível se não for ele a escrever a configuração que faz a ponte entre o mundo relacional e o mundo dos objetos. A configuração desta ponte é bastante delicada e requer alguma prática.</p>
+<p>A camada [4] dos objetos, espelho da BD, é designada por «contexto de persistência». Uma camada [DAO] baseada no Hibernate realiza ações de persistência (CRUD: criar, ler, atualizar, eliminar) nos objetos do contexto de persistência, ações traduzidas pelo Hibernate em ordens SQL executadas pela camada JDBC. No que diz respeito às ações de consulta à base de dados (o SQL Select), o Hibernate fornece ao programador uma linguagem HQL (Hibernate Query Language) para consultar o contexto de persistência [4] e não a própria BD.</p>
+<p>O Hibernate é popular, mas complexo de dominar. A curva de aprendizagem, muitas vezes apresentada como fácil, é, na verdade, bastante íngreme. Assim que se tem uma base de dados com tabelas que apresentam relações um-para-muitos ou muitos-para-muitos, a configuração da ponte relacional/objetos não está ao alcance de um principiante qualquer. Erros de configuração podem levar a aplicações com baixo desempenho.</p>
+<p>Perante o sucesso dos produtos ORM, a Sun, criadora do Java, decidiu padronizar uma camada ORM através de uma especificação denominada JPA (Java Persistence API), lançada em simultâneo com o Java 5. A especificação JPA foi implementada por vários produtos: <strong>Hibernate</strong>, <strong>Toplink, EclipseLink, OpenJpa, ...</strong> Com o JPA, a arquitetura anterior passa a ser a seguinte:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000007BC0000012E769EA268.png" width="680" height="104" style="display:inline-block; margin:4px;width:17.999cm;height:2.745cm;" class="odt-zoomable" data-zoom-src="images/10000000000007BC0000012E769EA268.png" /></td></tr></table>
+
+<p>A camada [DAO] interage agora com a especificação JPA, um conjunto de interfaces. O programador beneficiou com uma maior padronização. Anteriormente, se alterasse a sua camada ORM, teria também de alterar a sua camada [DAO], que tinha sido escrita para interagir com um ORM específico. Agora, irá escrever uma camada [DAO] que irá interagir com uma camada JPA. Independentemente do produto que a implemente, a interface da camada JPA apresentada à camada [DAO] permanece a mesma.</p>
+<p>Neste documento, utilizaremos uma camada [DAO] que se baseia numa camada JPA/Hibernate ou JPA/EclipseLink. Além disso, utilizaremos o framework Spring 2.8 para ligar estas camadas entre si.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000008410000017C07262FF8.png" width="680" height="122" style="display:inline-block; margin:4px;width:17.999cm;height:3.237cm;" class="odt-zoomable" data-zoom-src="images/10000000000008410000017C07262FF8.png" /></td></tr></table>
+
+<p>A grande vantagem do Spring é que permite ligar as camadas através da configuração e não no código. Assim, se a implementação JPA / Hibernate tiver de ser substituída por uma implementação do Hibernate sem JPA, porque, por exemplo, a aplicação é executada num ambiente JDK 1.4 que não suporta JPA, esta alteração na implementação da camada [DAO] não tem impacto no código da camada [métier]. Apenas o ficheiro de configuração do Spring que liga as camadas entre si deve ser alterado.</p>
+<p>Com o Java EE 5, existe outra solução: implementar as camadas [metier] e [DAO] com EJB3 (Enterprise Java Bean versão 3):</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000008360000018F24F4901E.png" width="680" height="129" style="display:inline-block; margin:4px;width:17.999cm;height:3.417cm;" class="odt-zoomable" data-zoom-src="images/10000000000008360000018F24F4901E.png" /></td></tr></table>
+
+<p>Veremos que esta solução não é muito diferente daquela que utiliza o Spring. O ambiente Java EE5 está disponível em servidores denominados «servidores de aplicações», tais como <em>o Sun Application Server 9.x (Glassfish), Jboss Application Server, Oracle Container for Java (OC4J),</em> ... Um servidor de aplicações é, essencialmente, um servidor de aplicações web. Existem também ambientes EE 5 denominados «stand-alone», c.a.d. que podem ser utilizados fora de um servidor de aplicações. É o caso do JBoss, EJB3 ou OpenEJB.</p>
+<p>Num ambiente EE5, as camadas são implementadas por objetos denominados EJB (Enterprise Java Bean). Nas versões anteriores do EE, os EJB (EJB e 2.x) eram considerados difíceis de implementar, testar e, por vezes, de baixo desempenho. Distinguem-se os EJB2.x «entity» e os EJB2.x «session». Resumindo, um EJB2.x «entity» é a representação de uma linha de uma tabela de base de dados e um EJB2.x «session» é um objeto utilizado para implementar as camadas [metier], [DAO] de uma arquitetura multicamadas. Uma das principais críticas feitas às camadas implementadas com EJB é que só podem ser utilizadas no interior de contentores EJB, um serviço fornecido pelo ambiente EE. Este ambiente, mais complexo de implementar do que um ambiente SE (Standard Edition), pode  desmotivar o programador a realizar testes com frequência. No entanto, existem ambientes de desenvolvimento Java que facilitam a utilização de um servidor de aplicações, automatizando a implementação dos EJB no servidor: <em>Eclipse, NetBeans, JDeveloper, IntelliJ e IDEA</em>. Aqui, utilizaremos <em>o NetBeans 6.8</em> e o servidor de aplicações <em>GlassFish v3</em>.</p>
+<p>O framework <strong>Spring</strong> surgiu em resposta à complexidade dos EJB2. O Spring fornece, num ambiente SE, um número significativo dos serviços normalmente fornecidos pelos ambientes EE. Assim, na secção «Persistência de dados», o Spring fornece os pools de ligação e os gestores de transações de que as aplicações necessitam. O surgimento do Spring promoveu a cultura dos testes unitários, que se tornaram mais fáceis de implementar no contexto SE do que no contexto EE. O Spring permite a implementação das camadas de uma aplicação através de objetos Java clássicos (POJO, Plain Old/Ordinary Java Object), permitindo a reutilização destes noutro contexto.  Por fim, integra numerosas ferramentas de terceiros de forma bastante transparente, nomeadamente ferramentas de persistência como o Hibernate, EclipseLink, Ibatis, ...  </p>
+<p>O Java EE5 foi concebido para corrigir as lacunas da especificação EJB2. Os EJB 2.x passaram a ser os EJB3. Estes são POJOs marcados por anotações que os tornam objetos específicos quando se encontram dentro de um contentor EJB3. Nesse contentor, o EJB3 poderá beneficiar dos serviços do contentor (pool de ligações, gestor de transações, etc.). Fora do contentor EJB3, o EJB3 torna-se um objeto Java normal. As suas anotações EJB são ignoradas.</p>
+<p>Acima, representámos o Spring e um contentor EJB3 como uma possível infraestrutura (framework) da nossa arquitetura multicamadas. É esta infraestrutura que fornecerá os serviços de que necessitamos: um pool de ligações e um gestor de transações.</p>
+<ul>
+  <li>Com o Spring, as camadas serão implementadas com POJOs. Estes terão acesso aos serviços do Spring (pool de ligações, gestor de transações) através da injeção de dependências nestes POJOs: durante a sua construção, o Spring injeta-lhes referências aos serviços de que irão necessitar.
+  </li>
+  <li>Com o contentor EJB3, as camadas serão implementadas com EJB. Uma arquitetura em camadas implementada com EJB3 difere pouco daquelas implementadas com POJO instanciados pelo Spring. Encontraremos muitas semelhanças.
+  </li>
+</ul>
+
+<ul>
+  <li>Para concluir, apresentaremos um exemplo de aplicação web multicamadas:
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000082A000001A616D6D841.png" width="680" height="137" style="display:inline-block; margin:4px;width:17.999cm;height:3.634cm;" class="odt-zoomable" data-zoom-src="images/100000000000082A000001A616D6D841.png" /></td></tr></table>
 
 
 

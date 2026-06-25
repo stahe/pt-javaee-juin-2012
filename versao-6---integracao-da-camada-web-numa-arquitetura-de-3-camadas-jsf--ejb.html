@@ -12,13 +12,13 @@
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/pt-javaee-juin-2012/versao-6---integracao-da-camada-web-numa-arquitetura-jsfejb-de-tres-camadas.html">
+        <link rel="canonical" href="https://stahe.github.io/pt-javaee-juin-2012/versao-6---integracao-da-camada-web-numa-arquitetura-de-3-camadas-jsf--ejb.html">
       
       
         <link rel="prev" href="versao-5---aplicacao-web-pam--jsf.html">
       
       
-        <link rel="next" href="versao-7---aplicacao-web-pam-com-multiplas-vistasmultiplas-paginas.html">
+        <link rel="next" href="versao-7---aplicacao-web-pam-com-multiplas-vistas--multiplas-paginas.html">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>11. Versão 6 - Integração da camada web numa arquitetura JSF/EJB de três camadas - Introdução ao Java EE com o IDE NetBeans e o servidor de aplicações GlassFish</title>
+        <title>11. Versão 6 - Integração da camada web numa arquitetura de 3 camadas JSF / EJB - Introdução ao Java EE com o IDE NetBeans e o servidor de aplicações GlassFish</title>
       
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#11-versao-6-integracao-da-camada-web-numa-arquitetura-jsfejb-de-tres-camadas" class="md-skip">
+        <a href="#11-versao-6-integracao-da-camada-web-numa-arquitetura-de-3-camadas-jsf-ejb" class="md-skip">
           Skip to content
         </a>
       
@@ -128,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              11. Versão 6 - Integração da camada web numa arquitetura JSF/EJB de três camadas
+              11. Versão 6 - Integração da camada web numa arquitetura de 3 camadas JSF / EJB
             
           </span>
         </div>
@@ -330,14 +332,14 @@
   
   
     <li class="md-nav__item">
-      <a href="arquitetura-em-camadas-de-uma-aplicacao-java.html" class="md-nav__link">
+      <a href="arquitetura-de-uma-aplicacao-java-em-camadas.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. Arquitetura em camadas de uma aplicação Java
+    2. Arquitetura de uma aplicação Java em camadas
   
 
     
@@ -357,14 +359,14 @@
   
   
     <li class="md-nav__item">
-      <a href="ferramentas-utilizadas-neste-documento.html" class="md-nav__link">
+      <a href="as-ferramentas-do-documento.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3. Ferramentas utilizadas neste documento
+    3. As ferramentas do documento
   
 
     
@@ -384,14 +386,14 @@
   
   
     <li class="md-nav__item">
-      <a href="-o-jpa-uma-visao-geral.html" class="md-nav__link">
+      <a href="--resumo.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4.  o JPA: Uma visão geral
+    4.  : resumo
   
 
     
@@ -465,14 +467,14 @@
   
   
     <li class="md-nav__item">
-      <a href="versao-3-portar-a-aplicacao-pam-para-um-servidor-de-aplicacoes-glassfish.html" class="md-nav__link">
+      <a href="versao-3-portabilidade-da-aplicacao-pam-para-um-servidor-de-aplicacoes-glassfish.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    7. Versão 3: Portar a aplicação PAM para um servidor de aplicações GlassFish
+    7. Versão 3: Portabilidade da aplicação PAM para um servidor de aplicações Glassfish
   
 
     
@@ -492,14 +494,14 @@
   
   
     <li class="md-nav__item">
-      <a href="versao-4---clienteservidor-numa-arquitetura-de-servicos-web.html" class="md-nav__link">
+      <a href="versao-4---clienteservidor-numa-arquitetura-de-servico-web.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    8. Versão 4 – Cliente/Servidor numa arquitetura de serviços Web
+    8. Versão 4 – cliente/servidor numa arquitetura de serviço web
   
 
     
@@ -589,7 +591,7 @@
   <span class="md-ellipsis">
     
   
-    11. Versão 6 - Integração da camada web numa arquitetura JSF/EJB de três camadas
+    11. Versão 6 - Integração da camada web numa arquitetura de 3 camadas JSF / EJB
   
 
     
@@ -600,14 +602,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="versao-6---integracao-da-camada-web-numa-arquitetura-jsfejb-de-tres-camadas.html" class="md-nav__link md-nav__link--active">
+      <a href="versao-6---integracao-da-camada-web-numa-arquitetura-de-3-camadas-jsf--ejb.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    11. Versão 6 - Integração da camada web numa arquitetura JSF/EJB de três camadas
+    11. Versão 6 - Integração da camada web numa arquitetura de 3 camadas JSF / EJB
   
 
     
@@ -636,7 +638,7 @@
   <a href="#111-arquitetura-da-aplicacao" class="md-nav__link">
     <span class="md-ellipsis">
       
-        11.1. Arquitetura da Aplicação
+        11.1. Arquitetura da aplicação
       
     </span>
   </a>
@@ -644,10 +646,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#112-o-projeto-netbeans-para-a-camada-web" class="md-nav__link">
+  <a href="#112-o-projeto-netbeans-da-camada-web" class="md-nav__link">
     <span class="md-ellipsis">
       
-        11.2. O projeto NetBeans para a camada web
+        11.2. O projeto NetBeans da camada web
       
     </span>
   </a>
@@ -655,10 +657,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#113-o-projeto-netbeans-para-a-aplicacao-empresarial" class="md-nav__link">
+  <a href="#113-o-projeto-netbeans-da-aplicacao-empresarial" class="md-nav__link">
     <span class="md-ellipsis">
       
-        11.3. O projeto NetBeans para a aplicação empresarial
+        11.3. O projeto NetBeans da aplicação empresarial
       
     </span>
   </a>
@@ -680,14 +682,14 @@
   
   
     <li class="md-nav__item">
-      <a href="versao-7---aplicacao-web-pam-com-multiplas-vistasmultiplas-paginas.html" class="md-nav__link">
+      <a href="versao-7---aplicacao-web-pam-com-multiplas-vistas--multiplas-paginas.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    12. Versão 7 - Aplicação Web PAM com múltiplas vistas/múltiplas páginas
+    12. Versão 7 - Aplicação web PAM com múltiplas vistas / múltiplas páginas
   
 
     
@@ -707,14 +709,14 @@
   
   
     <li class="md-nav__item">
-      <a href="versao-8-portar-a-aplicacao-para-um-ambiente-spring--tomcat.html" class="md-nav__link">
+      <a href="versao-8-portabilidade-da-aplicacao-para-um-ambiente-spring--tomcat.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    13. Versão 8: Portar a aplicação para um ambiente Spring / Tomcat
+    13. Versão 8: Portabilidade da aplicação para um ambiente Spring / Tomcat
   
 
     
@@ -734,14 +736,14 @@
   
   
     <li class="md-nav__item">
-      <a href="versao-9-implementacao-da-camada-web-com-o-primefaces.html" class="md-nav__link">
+      <a href="versao-9-implementacao-da-camada-web-com-primefaces.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    14. Versão 9: Implementação da camada web com o PrimeFaces
+    14. Versão 9: Implementação da camada web com Primefaces
   
 
     
@@ -771,69 +773,61 @@
 
 
 
-<p><a id="refheading87567112820228"></a>
-<a id="integration-jsf-ejb-1"></a></p>
-<h1 id="11-versao-6-integracao-da-camada-web-numa-arquitetura-jsfejb-de-tres-camadas">11. <span style="color: #365f91">Versão 6 - Integração da camada web numa arquitetura JSF/EJB de três camadas</span></h1>
-<p><a id="refheading87569112820228"></a></p>
-<h2 id="111-arquitetura-da-aplicacao">11.1. <span style="color: #4f81bd">Arquitetura da Aplicação</span></h2>
+<p><span id="refheading87567112820228" name="refheading87567112820228" class="odt-bookmark-anchor"></span>
+<span id="integration-jsf-ejb-1" name="integration-jsf-ejb-1" class="odt-bookmark-anchor"></span></p>
+<h1 id="11-versao-6-integracao-da-camada-web-numa-arquitetura-de-3-camadas-jsf-ejb">11. <span style="color: #365f91"><strong>Versão 6 -</strong> <strong>Integração da camada web numa arquitetura de 3 camadas JSF / EJB</strong></span></h1>
+<p><span id="refheading87569112820228" name="refheading87569112820228" class="odt-bookmark-anchor"></span></p>
+<h2 id="111-arquitetura-da-aplicacao">11.1. <span style="color: #4f81bd">Arquitetura da aplicação</span></h2>
 <p>A arquitetura da aplicação web anterior era a seguinte:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003DE0000015FF05E684A.png" width="495" height="175" style="display:inline-block; margin:4px;width:13.097cm;height:4.643cm;" class="odt-zoomable" data-zoom-src="images/10000000000003DE0000015FF05E684A.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003DE0000015FF05E684A.png" width="495" height="176" style="display:inline-block; margin:4px;width:13.097cm;height:4.644cm;" class="odt-zoomable" data-zoom-src="images/10000000000003DE0000015FF05E684A.png" /></td></tr></table>
 
-<p>Substituímos a camada [de negócios] simulada pelas camadas [de negócios, DAO, JPA] implementadas por EJBs na Secção<a href="#serveur-ejb-sunas9"><u><span style="color: #0563c1"> 7.1</span></u></a>:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000045300000161BAD25DD6.png" width="554" height="177" style="display:inline-block; margin:4px;width:14.646cm;height:4.671cm;" class="odt-zoomable" data-zoom-src="images/100000000000045300000161BAD25DD6.png" /></td></tr></table>
+<p>Substituímos a camada simulada [métier] pelas camadas [métier, DAO, jpa] implementadas por EJB no parágrafo<a href="versao-3-portabilidade-da-aplicacao-pam-para-um-servidor-de-aplicacoes-glassfish.html#serveur-ejb-sunas9"><u><span style="color: #0563c1"> 7.1</span></u></a>:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000045300000161BAD25DD6.png" width="554" height="177" style="display:inline-block; margin:4px;width:14.646cm;height:4.671cm;" class="odt-zoomable" data-zoom-src="images/100000000000045300000161BAD25DD6.png" /></td></tr></table>
 
-<p><a id="refheading87571112820228"></a></p>
-<h2 id="112-o-projeto-netbeans-para-a-camada-web">11.2. <span style="color: #4f81bd">O projeto NetBeans para a camada web</span></h2>
-<p>O projeto NetBeans para a Web Versão 2 é criado através da cópia do projeto anterior:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000497000002C7D3111BD5.png" width="588" height="356" style="display:inline-block; margin:4px;width:15.545cm;height:9.407cm;" class="odt-zoomable" data-zoom-src="images/1000000000000497000002C7D3111BD5.png" /></td></tr></table>
+<p><span id="refheading87571112820228" name="refheading87571112820228" class="odt-bookmark-anchor"></span></p>
+<h2 id="112-o-projeto-netbeans-da-camada-web">11.2. <span style="color: #4f81bd">O projeto NetBeans da camada web</span></h2>
+<p>O projeto NetBeans da versão web n.º 2 é obtido através da cópia do projeto anterior:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000497000002C7D3111BD5.png" width="588" height="356" style="display:inline-block; margin:4px;width:15.545cm;height:9.407cm;" class="odt-zoomable" data-zoom-src="images/1000000000000497000002C7D3111BD5.png" /></td></tr></table>
 
 <ul>
-  <li>[1]: Copie o novo projeto e cole-o no separador [Projetos],
+  <li>[1]: copia-se o novo projeto e cola-se no separador [Projects],
   </li>
-  <li>[2]: atribua-lhe um nome e defina a sua pasta,
+  <li>[2]: atribui-se-lhe um nome e define-se a sua pasta,
   </li>
-  <li>[3]: o projeto está criado,
+  <li>[3]: o projeto foi criado,
   </li>
 </ul>
 
 <p>O novo projeto tem o mesmo nome que o antigo. Vamos alterar isso:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000431000002E43405DF57.png" width="537" height="370" style="display:inline-block; margin:4px;width:14.196cm;height:9.79cm;" class="odt-zoomable" data-zoom-src="images/1000000000000431000002E43405DF57.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000431000002E43405DF57.png" width="537" height="370" style="display:inline-block; margin:4px;width:14.196cm;height:9.79cm;" class="odt-zoomable" data-zoom-src="images/1000000000000431000002E43405DF57.png" /></td></tr></table>
 
 <ul>
-  <li>[4]: Renomeie o projeto,
+  <li>[4]: vamos renomear o projeto,
   </li>
-  <li>[5]: Altere o nome e o artifactID.
+  <li>[5]: alteramos o seu nome, bem como o do artifactID.
   </li>
 </ul>
 
-<p>Temos algumas alterações a fazer para adaptar esta camada web ao seu novo ambiente: a camada [business] simulada deve ser substituída pela camada [business, DAO, JPA] do servidor construído na Secção<a href="#serveur-ejb-sunas9"><u><span style="color: #0563c1"> 7.1</span></u></a>. Para tal, fazemos duas coisas:</p>
+<p>Temos poucas alterações a fazer para adaptar esta camada web ao seu novo ambiente: a camada [metier] simulada deve ser substituída pela camada [metier, DAO, jpa] do servidor construído no parágrafo<a href="versao-3-portabilidade-da-aplicacao-pam-para-um-servidor-de-aplicacoes-glassfish.html#serveur-ejb-sunas9"><u><span style="color: #0563c1"> 7.1</span></u></a>. Para tal, fazemos duas coisas:</p>
 <ul>
-  <li>removemos os pacotes [exception, business, jpa] que estavam presentes no projeto anterior.
+  <li>eliminamos os pacotes [exception, metier, jpa] que estavam presentes no projeto anterior.
   </li>
-  <li>Para compensar esta remoção, adicionamos o projeto do servidor EJB construído na Secção<a href="#serveur-ejb-sunas9"><u><span style="color: #0563c1"> 7.1</span></u></a> às dependências do projeto web.
+  <li>para compensar esta remoção, adicionamos às dependências do projeto web o projeto do servidor EJB criado no parágrafo<a href="versao-3-portabilidade-da-aplicacao-pam-para-um-servidor-de-aplicacoes-glassfish.html#serveur-ejb-sunas9"><u><span style="color: #0563c1"> 7.1</span></u></a>.
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000052B0000017B70B2923F.png" width="662" height="190" style="display:inline-block; margin:4px;width:17.503cm;height:5.015cm;" class="odt-zoomable" data-zoom-src="images/100000000000052B0000017B70B2923F.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000052B0000017B70B2923F.png" width="662" height="190" style="display:inline-block; margin:4px;width:17.503cm;height:5.015cm;" class="odt-zoomable" data-zoom-src="images/100000000000052B0000017B70B2923F.png" /></td></tr></table>
 
 <ul>
-  <li>Em [1], adicionamos uma dependência ao projeto,
+  <li>no [1], adicionamos uma dependência ao projeto,
   </li>
-  <li>Em [2], selecionamos o projeto Maven para a camada [business]. Em [3], especificamos o seu tipo e, em [4], o seu âmbito. O âmbito é definido como `<i>provided</i>` para indicar que será fornecido ao módulo web pelo seu ambiente de execução. Veremos em breve que será fornecido por uma aplicação empresarial,
+  <li>no [2], seleciona-se o projeto Maven da camada [métier]. No [3], especifica-se o seu tipo e, no [4], o seu âmbito. Este é <i>provided </i>para indicar que este será fornecido (<i>provided</i>) ao módulo web pelo seu ambiente de trabalho. Veremos em breve que lhe será fornecido por uma aplicação empresarial,
   </li>
   <li>em [5], a dependência foi adicionada.
   </li>
 </ul>
 
-<p>O ficheiro [pom.xml] fica então da seguinte forma:</p>
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">boolean</span><span style="color:#000000"> </span><span style="color:#0000c0">viewInfosIsRendered</span><span style="color:#000000">;</span></span></span>
-</code></pre></div>
-
-<p>Podemos agora remover os pacotes da camada [business] que já não são necessários:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000018E000000F41C10AFE4.png" width="279" height="171" style="display:inline-block; margin:4px;width:7.37cm;height:4.517cm;" class="odt-zoomable" data-zoom-src="images/100000000000018E000000F41C10AFE4.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
-
-<p>Também precisamos de modificar o código no bean [Form.java]:</p>
+<p>O ficheiro [pom.xml] é, então, o seguinte:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
@@ -852,49 +846,66 @@
 <span class="odt-code-line"><span class="odt-code-line-content"> <span style="color:#000000"> </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
 </code></pre></div>
 
-<p>A linha 7 instanciou a camada [business] simulada. Agora, deve referenciar a camada [business] real. O código anterior passa a ser o seguinte:</p>
+<p>Podemos agora eliminar os pacotes da camada [métier] que já não são necessários:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000018E000000F41C10AFE4.png" width="279" height="171" style="display:inline-block; margin:4px;width:7.37cm;height:4.521cm;" class="odt-zoomable" data-zoom-src="images/100000000000018E000000F41C10AFE4.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Temos também de alterar o código do bean [Form.java]:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> Form {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> Form() {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// business layer</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// camada de negócio</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> IMetierLocal metier=</span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> Metier();</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// form fields</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// campos do formulário</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
 </code></pre></div>
 
-<p>Linha 7: A anotação <strong>@EJB</strong> instrui o contentor de servlets — que irá executar a camada web — a injetar o EJB que implementa a interface local <em>IMetierLocal</em> no campo <em>de negócio</em> na linha 8.</p>
-<p>Porquê a interface local <em>IMetierLocal</em> em vez da interface <em>IMetierRemote</em>? Porque a camada web e a camada EJB são executadas na mesma JVM:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000046700000199934CF91D.png" width="564" height="205" style="display:inline-block; margin:4px;width:14.91cm;height:5.412cm;" class="odt-zoomable" data-zoom-src="images/100000000000046700000199934CF91D.png" /></td></tr></table>
+<p>A linha 7 instanciava a camada simulada [métier]. Agora, deve referenciar a camada real [métier]. O código anterior passa a ser o seguinte:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> Form {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> Form() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// camada de negócio</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  @EJB</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> IMetierLocal metier;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// campos do formulário</span></span></span>
+</code></pre></div>
 
-<p>As classes no contentor de servlets podem referenciar diretamente as classes EJB no contentor EJB.</p>
-<p>É isso. A nossa camada web está pronta. A transformação foi simples porque nos preocupámos em simular a camada [de negócios] utilizando uma classe que cumpria a interface <em>IMetierLocal</em> implementada pela camada [de negócios] real.</p>
-<p><a id="refheading87573112820228"></a></p>
-<h2 id="113-o-projeto-netbeans-para-a-aplicacao-empresarial">11.3. <span style="color: #4f81bd">O projeto NetBeans para a aplicação empresarial</span></h2>
-<p>Uma aplicação empresarial permite a implementação simultânea da camada [web] e da camada EJB de uma aplicação num servidor de aplicações, no contentor de servlets e no contentor de EJB, respetivamente.</p>
+<p>Na linha 7, a anotação <strong>@EJB</strong> indica ao contentor de servlets, que irá executar a camada web, para injetar no campo <em>metier</em> da camada 8, o EJB, que implementa a interface local <em>IMetierLocal</em>.</p>
+<p>Por que razão a interface local <em>IMetierLocal</em> em vez da interface <em>IMetierRemote</em>? Porque a camada web e a camada EJB são executadas na mesma JVM:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000046700000199934CF91D.png" width="564" height="205" style="display:inline-block; margin:4px;width:14.91cm;height:5.412cm;" class="odt-zoomable" data-zoom-src="images/100000000000046700000199934CF91D.png" /></td></tr></table>
+
+<p>As classes do contentor de servlets podem referenciar diretamente as classes EJB do contentor EJB.</p>
+<p>E pronto. A nossa camada web está pronta. A transformação foi simples porque nos preocupámos em simular a camada [métier] através de uma classe que respeitava a interface <em>IMetierLocal</em> implementada pela camada [métier] real.</p>
+<p><span id="refheading87573112820228" name="refheading87573112820228" class="odt-bookmark-anchor"></span></p>
+<h2 id="113-o-projeto-netbeans-da-aplicacao-empresarial">11.3. <span style="color: #4f81bd">O projeto NetBeans da aplicação empresarial</span></h2>
+<p>Uma aplicação empresarial permite a implementação simultânea, num servidor de aplicações, da camada [web] e da camada EJB de uma aplicação, respetivamente no contentor de servlets e no contentor EJB.</p>
 <p>Procedemos da seguinte forma:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004F6000001564302CEC5.png" width="635" height="171" style="display:inline-block; margin:4px;width:16.801cm;height:4.524cm;" class="odt-zoomable" data-zoom-src="images/10000000000004F6000001564302CEC5.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004F6000001564302CEC5.png" width="635" height="171" style="display:inline-block; margin:4px;width:16.801cm;height:4.524cm;" class="odt-zoomable" data-zoom-src="images/10000000000004F6000001564302CEC5.png" /></td></tr></table>
 
 <ul>
   <li>em [1], criamos um novo projeto
   </li>
   <li>em [2], selecionamos a categoria [Maven]
   </li>
-  <li>em [3], selecionamos o tipo [Aplicação Empresarial]
+  <li>em [3], selecionamos o tipo [Enterprise Application]
   </li>
-  <li>em [4], nomeamos o projeto
+  <li>no [4], atribui-se um nome ao projeto
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002D100000108978FF955.png" width="361" height="132" style="display:inline-block; margin:4px;width:9.539cm;height:3.493cm;" class="odt-zoomable" data-zoom-src="images/10000000000002D100000108978FF955.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002D100000108978FF955.png" width="361" height="132" style="display:inline-block; margin:4px;width:9.539cm;height:3.493cm;" class="odt-zoomable" data-zoom-src="images/10000000000002D100000108978FF955.png" /></td></tr></table>
 
 <ul>
-  <li>Em [5], selecionamos o Java EE 6
+  <li>em [5], selecionamos Java EE 6
   </li>
-  <li>Em [6], um projeto empresarial pode incluir até dois tipos de módulos:
+  <li>em [6], um projeto empresarial pode incluir até dois tipos de módulos:
     <ul>
       <li>um módulo <b>EJB</b>
       </li>
@@ -904,48 +915,52 @@
   </li>
 </ul>
 
-<p>Ao criar o projeto empresarial, pode solicitar a criação destes dois módulos, que estarão vazios inicialmente. Um projeto empresarial é utilizado exclusivamente para implementar os módulos que contém. Para além disso, é uma estrutura vazia. Aqui, pretendemos implementar:</p>
+<p>É possível solicitar, em simultâneo com a criação do projeto empresarial, a criação destes dois módulos, que estarão vazios inicialmente. Um projeto empresarial serve apenas para a implementação dos módulos que o compõem. Fora isso, é uma estrutura vazia. Neste caso, pretendemos implementar:</p>
 <ul>
-  <li>um módulo web existente [mv-pam-jsf2-alone]. Portanto, não há necessidade de criar um novo módulo web.
+  <li>um módulo web existente [mv-pam-jsf2-alone]. Por isso, não é necessário criar um novo módulo web.
   </li>
-  <li>um módulo EJB existente [mv-pam-ejb-metier-dao-eclipselink]. Aqui, também, não há necessidade de criar um novo.
+  <li>um módulo EJB já existente, o [mv-pam-ejb-metier-dao-eclipselink]. Também neste caso, não é necessário criar um novo.
   </li>
 </ul>
 
-<p>Em [6], criamos um projeto empresarial sem módulos. Iremos adicionar os seus módulos <strong>web</strong> e <strong>EJB</strong> mais tarde.</p>
+<p>No [6], criamos um projeto empresarial sem módulos. Iremos adicionar-lhe os seus módulos <strong>web</strong> e <strong>EJB</strong> posteriormente.</p>
 <ul>
-  <li>Em [7], foram criados dois projetos Maven. O projeto empresarial é aquele com a extensão <b>.ear</b>. O outro projeto é um projeto Maven pai do primeiro. Não nos preocuparemos com ele.
+  <li>No [7], foram criados dois projetos Maven. O projeto empresarial é aquele que tem o sufixo <b>«ear</b>». O outro projeto é um projeto Maven pai do anterior. Não nos vamos ocupar dele.
   </li>
 </ul>
 
 <p>Adicionamos o módulo web e o módulo EJB ao projeto empresarial:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000052B00000170E5139430.png" width="662" height="184" style="display:inline-block; margin:4px;width:17.503cm;height:4.868cm;" class="odt-zoomable" data-zoom-src="images/100000000000052B00000170E5139430.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000052B00000170E5139430.png" width="662" height="184" style="display:inline-block; margin:4px;width:17.503cm;height:4.868cm;" class="odt-zoomable" data-zoom-src="images/100000000000052B00000170E5139430.png" /></td></tr></table>
 
 <ul>
-  <li>Em [1], adicione uma nova dependência,
+  <li>no [1], adicionamos uma nova dependência,
   </li>
-  <li>em [2], adicione o projeto EJB [mv-pam-ejb-metier-dao-eclipselink]. Observe o seu tipo <i>EJB</i>,
+  <li>em [2], adicionamos o projeto EJB [mv-pam-ejb-metier-dao-eclipselink]. De notar o seu tipo <i>ejb</i>,
   </li>
-  <li>em [3], adicione o projeto web [mv-pam-jsf2-ejb]. Observe que o seu tipo é <i>war</i>.
+  <li>em [3], adição do projeto web [mv-pam-jsf2-ejb]. De notar o seu tipo <i>war</i>.
   </li>
 </ul>
 
 <p>O ficheiro [pom.xml] fica então da seguinte forma:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
-<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> Form {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> Form() {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// business layer</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  @EJB</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> IMetierLocal metier;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// form fields</span></span></span>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">${project.groupId}</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">mv-pam-ejb-metier-dao-eclipselink</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">${project.version}</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">type</span><span style="color:#008080">&gt;</span><span style="color:#000000">ejb</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">type</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">${project.groupId}</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">mv-pam-jsf2-ejb</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">${project.version}</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">type</span><span style="color:#008080">&gt;</span><span style="color:#000000">war</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">type</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
 </code></pre></div>
 
-<p>Antes de implementar a aplicação empresarial [mv-pam-webapp-ear], certifique-se de que a base de dados MySQL [dbpam_eclipselink] existe e está preenchida. Depois de fazer isso, podemos implementar a aplicação empresarial [mv-pam-webapp-ear]:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000323000001764610323D.png" width="402" height="187" style="display:inline-block; margin:4px;width:10.624cm;height:4.948cm;" class="odt-zoomable" data-zoom-src="images/1000000000000323000001764610323D.png" /></td></tr></table>
+<p>Antes da implementação da aplicação empresarial [mv-pam-webapp-ear], deve-se verificar se a base de dados MySQL [dbpam_eclipselink] existe e está preenchida. Feito isto, podemos implementar a aplicação empresarial [mv-pam-webapp-ear]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000323000001764610323D.png" width="402" height="187" style="display:inline-block; margin:4px;width:10.624cm;height:4.948cm;" class="odt-zoomable" data-zoom-src="images/1000000000000323000001764610323D.png" /></td></tr></table>
 
 <ul>
   <li>em [1], a aplicação empresarial está implementada
@@ -955,17 +970,17 @@
 </ul>
 
 <p><span style="color: #000000">No navegador, aparece a seguinte página:</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003AC000001AA2F665EA3.png" width="470" height="213" style="display:inline-block; margin:4px;width:12.435cm;height:5.636cm;" class="odt-zoomable" data-zoom-src="images/10000000000003AC000001AA2F665EA3.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003AC000001AA2F665EA3.png" width="470" height="213" style="display:inline-block; margin:4px;width:12.435cm;height:5.636cm;" class="odt-zoomable" data-zoom-src="images/10000000000003AC000001AA2F665EA3.png" /></td></tr></table>
 
 <ul>
   <li><span style="color: #000000">em [1], o URL solicitado</span>
   </li>
-  <li><span style="color: #000000">em [2], a lista de funcionários foi preenchida com as entradas da tabela [Employees] na base de dados </span><i><span style="color: #000000">dbpam</span></i><span style="color: #000000">.</span>
+  <li><span style="color: #000000">em [2], a lista de funcionários foi preenchida com os elementos da tabela [Employes] da base de dados </span><i><span style="color: #000000">dbpam</span></i><span style="color: #000000">.</span>
   </li>
 </ul>
 
-<p><span style="color: #000000">Convidamos o leitor a repetir os testes da Versão Web 1. Aqui está um exemplo da execução:</span></p>
-<p><img src="images/100000000000024A00000388510FAAC0.png" width="410" height="633" style="width:10.85cm;height:16.738cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000024A00000388510FAAC0.png" /></p>
+<p><span style="color: #000000">Convida-se o leitor a repetir os testes da versão web n.º 1. Eis um exemplo de execução:</span></p>
+<p><img src="images/100000000000024A00000388510FAAC0.png" width="410" height="633" style="width:10.85cm;height:16.739cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000024A00000388510FAAC0.png" /></p>
 
 
 

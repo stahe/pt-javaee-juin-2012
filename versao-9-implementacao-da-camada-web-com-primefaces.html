@@ -12,10 +12,10 @@
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/pt-javaee-juin-2012/versao-9-implementacao-da-camada-web-com-o-primefaces.html">
+        <link rel="canonical" href="https://stahe.github.io/pt-javaee-juin-2012/versao-9-implementacao-da-camada-web-com-primefaces.html">
       
       
-        <link rel="prev" href="versao-8-portar-a-aplicacao-para-um-ambiente-spring--tomcat.html">
+        <link rel="prev" href="versao-8-portabilidade-da-aplicacao-para-um-ambiente-spring--tomcat.html">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>14. Versão 9: Implementação da camada web com o PrimeFaces - Introdução ao Java EE com o IDE NetBeans e o servidor de aplicações GlassFish</title>
+        <title>14. Versão 9: Implementação da camada web com Primefaces - Introdução ao Java EE com o IDE NetBeans e o servidor de aplicações GlassFish</title>
       
     
     
@@ -54,6 +54,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -90,7 +92,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#14-versao-9-implementacao-da-camada-web-com-o-primefaces" class="md-skip">
+        <a href="#14-versao-9-implementacao-da-camada-web-com-primefaces" class="md-skip">
           Skip to content
         </a>
       
@@ -126,7 +128,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              14. Versão 9: Implementação da camada web com o PrimeFaces
+              14. Versão 9: Implementação da camada web com Primefaces
             
           </span>
         </div>
@@ -328,14 +330,14 @@
   
   
     <li class="md-nav__item">
-      <a href="arquitetura-em-camadas-de-uma-aplicacao-java.html" class="md-nav__link">
+      <a href="arquitetura-de-uma-aplicacao-java-em-camadas.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. Arquitetura em camadas de uma aplicação Java
+    2. Arquitetura de uma aplicação Java em camadas
   
 
     
@@ -355,14 +357,14 @@
   
   
     <li class="md-nav__item">
-      <a href="ferramentas-utilizadas-neste-documento.html" class="md-nav__link">
+      <a href="as-ferramentas-do-documento.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3. Ferramentas utilizadas neste documento
+    3. As ferramentas do documento
   
 
     
@@ -382,14 +384,14 @@
   
   
     <li class="md-nav__item">
-      <a href="-o-jpa-uma-visao-geral.html" class="md-nav__link">
+      <a href="--resumo.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4.  o JPA: Uma visão geral
+    4.  : resumo
   
 
     
@@ -463,14 +465,14 @@
   
   
     <li class="md-nav__item">
-      <a href="versao-3-portar-a-aplicacao-pam-para-um-servidor-de-aplicacoes-glassfish.html" class="md-nav__link">
+      <a href="versao-3-portabilidade-da-aplicacao-pam-para-um-servidor-de-aplicacoes-glassfish.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    7. Versão 3: Portar a aplicação PAM para um servidor de aplicações GlassFish
+    7. Versão 3: Portabilidade da aplicação PAM para um servidor de aplicações Glassfish
   
 
     
@@ -490,14 +492,14 @@
   
   
     <li class="md-nav__item">
-      <a href="versao-4---clienteservidor-numa-arquitetura-de-servicos-web.html" class="md-nav__link">
+      <a href="versao-4---clienteservidor-numa-arquitetura-de-servico-web.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    8. Versão 4 – Cliente/Servidor numa arquitetura de serviços Web
+    8. Versão 4 – cliente/servidor numa arquitetura de serviço web
   
 
     
@@ -571,14 +573,14 @@
   
   
     <li class="md-nav__item">
-      <a href="versao-6---integracao-da-camada-web-numa-arquitetura-jsfejb-de-tres-camadas.html" class="md-nav__link">
+      <a href="versao-6---integracao-da-camada-web-numa-arquitetura-de-3-camadas-jsf--ejb.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    11. Versão 6 - Integração da camada web numa arquitetura JSF/EJB de três camadas
+    11. Versão 6 - Integração da camada web numa arquitetura de 3 camadas JSF / EJB
   
 
     
@@ -598,14 +600,14 @@
   
   
     <li class="md-nav__item">
-      <a href="versao-7---aplicacao-web-pam-com-multiplas-vistasmultiplas-paginas.html" class="md-nav__link">
+      <a href="versao-7---aplicacao-web-pam-com-multiplas-vistas--multiplas-paginas.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    12. Versão 7 - Aplicação Web PAM com múltiplas vistas/múltiplas páginas
+    12. Versão 7 - Aplicação web PAM com múltiplas vistas / múltiplas páginas
   
 
     
@@ -625,14 +627,14 @@
   
   
     <li class="md-nav__item">
-      <a href="versao-8-portar-a-aplicacao-para-um-ambiente-spring--tomcat.html" class="md-nav__link">
+      <a href="versao-8-portabilidade-da-aplicacao-para-um-ambiente-spring--tomcat.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    13. Versão 8: Portar a aplicação para um ambiente Spring / Tomcat
+    13. Versão 8: Portabilidade da aplicação para um ambiente Spring / Tomcat
   
 
     
@@ -661,14 +663,14 @@
         
       
       
-      <a href="versao-9-implementacao-da-camada-web-com-o-primefaces.html" class="md-nav__link md-nav__link--active">
+      <a href="versao-9-implementacao-da-camada-web-com-primefaces.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    14. Versão 9: Implementação da camada web com o PrimeFaces
+    14. Versão 9: Implementação da camada web com Primefaces
   
 
     
@@ -699,30 +701,25 @@
 
 
 
-<p><a id="refheading344873813040411"></a></p>
-<h1 id="14-versao-9-implementacao-da-camada-web-com-o-primefaces">14. <span style="color: #365f91">Versão 9: Implementação da camada web com o PrimeFaces</span></h1>
-<p><strong>Pré-requisitos</strong><span style="color: #000000">: Leia «Introdução ao PrimeFaces» em [</span><a href="https://stahe.github.io/pt-jsf2-pf-pfm-juin-2012/"><u><span style="color: #0563c1">ref3</span></u></a><span style="color: #000000">].</span></p>
+<p><span id="refheading344873813040411" name="refheading344873813040411" class="odt-bookmark-anchor"></span></p>
+<h1 id="14-versao-9-implementacao-da-camada-web-com-primefaces">14. <span style="color: #365f91">Versão 9: Implementação da camada web com Primefaces</span></h1>
+<p><strong>Pré-requisitos</strong><span style="color: #000000">: ler «Introdução ao Primefaces» em [</span><a href="https://stahe.github.io/pt-jsf2-pf-pfm-juin-2012/"><span style="color: #000080">ref3</span></a><span style="color: #000000">].</span></p>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
-<p><strong>Questão 1</strong><span style="color: #000000">: Crie um novo projeto Maven do tipo [Aplicação Web] onde as páginas XHTML do exemplo anterior sejam construídas utilizando componentes PrimeFaces. Não faça quaisquer alterações aos beans.</span></p>
+<p><strong>Questão 1</strong><span style="color: #000000">: criar um novo projeto Maven do tipo [Web Application], em que as páginas XHTML do exemplo anterior sejam construídas com componentes Primefaces. Não se alterará nada nos beans.</span></p>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
 <p><span style="color: #000000">A página inicial utiliza os componentes &lt;</span><strong>p:panel</strong><span style="color: #000000">&gt;, &lt;</span><strong>p:inputText</strong><span style="color: #000000">&gt;, &lt;</span><strong>p:selectOneMenu</strong><span style="color: #000000">&gt; e &lt;</span><strong>p:message</strong><span style="color: #000000">&gt;:</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002C6000001547378E354.png" width="497" height="238" style="display:inline-block; margin:4px;width:13.15cm;height:6.297cm;" class="odt-zoomable" data-zoom-src="images/10000000000002C6000001547378E354.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002C6000001547378E354.png" width="497" height="238" style="display:inline-block; margin:4px;width:13.15cm;height:6.301cm;" class="odt-zoomable" data-zoom-src="images/10000000000002C6000001547378E354.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p><span style="color: #000000">Uma entrada incorreta:</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002C9000001345387D6F6.png" width="497" height="215" style="display:inline-block; margin:4px;width:13.15cm;height:5.681cm;" class="odt-zoomable" data-zoom-src="images/10000000000002C9000001345387D6F6.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p><span style="color: #000000">Uma entrada errada:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002C9000001345387D6F6.png" width="497" height="215" style="display:inline-block; margin:4px;width:13.15cm;height:5.701cm;" class="odt-zoomable" data-zoom-src="images/10000000000002C9000001345387D6F6.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p><span style="color: #000000">Uma simulação:</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002C700000304482D9BB3.png" width="497" height="540" style="display:inline-block; margin:4px;width:13.15cm;height:14.279cm;" class="odt-zoomable" data-zoom-src="images/10000000000002C700000304482D9BB3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002C700000304482D9BB3.png" width="497" height="540" style="display:inline-block; margin:4px;width:13.15cm;height:14.3cm;" class="odt-zoomable" data-zoom-src="images/10000000000002C700000304482D9BB3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p><span style="color: #000000">A lista de simulações utiliza os componentes &lt;</span><strong>p:dataTable</strong><span style="color: #000000">&gt; e &lt;</span><strong>p:commandLink</strong><span style="color: #000000">&gt;:</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000059C0000012C9EF5714F.png" width="794" height="166" style="display:inline-block; margin:4px;width:21.001cm;height:4.387cm;" class="odt-zoomable" data-zoom-src="images/100000000000059C0000012C9EF5714F.png" /></td></tr></table>
+<p><span style="color: #000000">A lista de simulações utiliza os componentes &lt;</span><strong>p:dataTable</strong><span style="color: #000000">&gt;, &lt;</span><strong>p:commandLink</strong><span style="color: #000000">&gt;:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000059C0000012C9EF5714F.png" width="794" height="165" style="display:inline-block; margin:4px;width:21.001cm;height:4.369cm;" class="odt-zoomable" data-zoom-src="images/100000000000059C0000012C9EF5714F.png" /></td></tr></table>
 
-<p><span style="color: #000000">Os métodos AJAX irão atualizar a área </span><strong>com id=&#x27;formulaire&#x27;,</strong> <span style="color: #000000">que inclui toda a página (ver linha 11 abaixo):</span></p>
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">h:commandLink</span> <span style="color:#7f007f">id</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;cmdTerminerSession&quot;</span> <span style="color:#7f007f">immediate</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;true&quot;</span> <span style="color:#7f007f">value</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{msg[&#x27;form.menu.terminerSession&#x27;]}&quot;</span> <span style="color:#7f007f">action</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{form.terminerSession}&quot;</span> <span style="color:#7f007f">rendered</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{sessionData.menuTerminerSessionIsRendered}&quot;</span><span style="color:#008080">/&gt;</span></span></span>
-</code></pre></div>
-
-<p><span style="color: #000000">Assim que a sua aplicação estiver a funcionar, substitua a página [entete.xhtml] pela seguinte página:</span></p>
+<p><span style="color: #000000">Os métodos AJAX irão atualizar a área </span><strong>com id=&#x27;formulário&#x27;</strong> <span style="color: #000000">que inclui toda a página (ver linha 11 abaixo):</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;?</span><span style="color:#3f7f7f">xml</span> <span style="color:#7f007f">version</span>=<span style="font-style:italic;color:#2a00ff">&#x27;1.0&#x27;</span> <span style="color:#7f007f">encoding</span>=<span style="font-style:italic;color:#2a00ff">&#x27;UTF-8&#x27;</span> <span style="color:#008080">?&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;!</span><span style="color:#3f7f7f">DOCTYPE</span> <span style="color:#008080">html</span> <span style="color:#808080">PUBLIC</span> <span style="color:#008080">&quot;-//W3C//DTD XHTML 1.0 Transitional//EN&quot;</span> <span style="color:#3f7f5f">&quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&quot;</span><span style="color:#008080">&gt;</span></span></span>
@@ -730,14 +727,14 @@
 <span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#7f007f">xmlns:h</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://java.sun.com/jsf/html&quot;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#7f007f">xmlns:f</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://java.sun.com/jsf/core&quot;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#7f007f">xmlns:ui</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://java.sun.com/jsf/facelets&quot;</span><span style="color:#008080">&gt;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">f:view</span> <span style="color:#7f007f">locale</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{sessionData.locale}&quot;</span><span style="color:#008080">&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">...</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">h:body</span> <span style="color:#7f007f">style</span><span style="color:#000000">=&quot;</span><span style="color:#7f007f">background-image</span><span style="color:#000000">: </span><span style="font-style:italic;color:#2a00e1">url(&#x27;${request.contextPath}/resources/images/standard.jpg&#x27;)</span><span style="color:#000000">;&quot;</span><span style="color:#008080">&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">h:form</span> <span style="color:#7f007f">id</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;formulaire&quot;</span><span style="color:#008080">&gt;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">&lt;!-- entete --&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">&lt;!-- cabeçalho --&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">ui:include</span> <span style="color:#7f007f">src</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;entete.xhtml&quot;</span> <span style="color:#008080">/&gt;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">&lt;!-- content --&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">&lt;!-- conteúdo --&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">ui:insert</span> <span style="color:#7f007f">name</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;part1&quot;</span> <span style="color:#008080">&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">          Gestion des assistantes maternelles</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">ui:insert</span><span style="color:#008080">&gt;</span></span></span>
@@ -748,12 +745,46 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">html</span><span style="color:#008080">&gt;</span></span></span>
 </code></pre></div>
 
+<p><span style="color: #000000">Assim que a sua aplicação estiver a funcionar, substitua a página [entete.xhtml] pela seguinte página:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;?</span><span style="color:#3f7f7f">xml</span> <span style="color:#7f007f">version</span>=<span style="font-style:italic;color:#2a00ff">&#x27;1.0&#x27;</span> <span style="color:#7f007f">encoding</span>=<span style="font-style:italic;color:#2a00ff">&#x27;UTF-8&#x27;</span> <span style="color:#008080">?&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;!</span><span style="color:#3f7f7f">DOCTYPE</span> <span style="color:#008080">html</span> <span style="color:#808080">PUBLIC</span> <span style="color:#008080">&quot;-//W3C//DTD XHTML 1.0 Transitional//EN&quot;</span> <span style="color:#3f7f5f">&quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&quot;</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">html</span> <span style="color:#7f007f">xmlns</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/1999/xhtml&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#7f007f">xmlns:h</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://java.sun.com/jsf/html&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#7f007f">xmlns:p</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://primefaces.org/ui&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#7f007f">xmlns:f</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://java.sun.com/jsf/core&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#7f007f">xmlns:ui</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://java.sun.com/jsf/facelets&quot;</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">&lt;!-- cabeçalho --&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">h:panelGroup</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">h2</span><span style="color:#008080">&gt;&lt;</span><span style="color:#3f7f7f">h:outputText</span> <span style="color:#7f007f">value</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{msg[&#x27;form.titre&#x27;]}&quot;</span><span style="color:#008080">/&gt;&lt;/</span><span style="color:#3f7f7f">h2</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">h:panelGroup</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">p:menubar</span> <span style="color:#7f007f">id</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;menu&quot;</span> <span style="color:#7f007f">header</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;Menu&quot;</span> <span style="color:#7f007f">style</span><span style="color:#000000">=&quot;</span><span style="color:#7f007f">width</span><span style="color:#000000">: </span><span style="font-style:italic;color:#2a00e1">500px</span><span style="color:#000000">&quot;</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">p:submenu</span> <span style="color:#7f007f">label</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{msg[&#x27;form.menu.simulation&#x27;]}&quot;</span><span style="color:#008080">&gt;</span><span style="color:#000000">  </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">p:menuitem</span>  <span style="color:#7f007f">id</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;cmdFaireSimulation&quot;</span> <span style="color:#7f007f">style</span><span style="color:#000000">=&quot;</span><span style="color:#7f007f">width</span><span style="color:#000000">: </span><span style="font-style:italic;color:#2a00e1">200px</span><span style="color:#000000">&quot; </span><span style="color:#7f007f">value</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{msg[&#x27;form.menu.faireSimulation&#x27;]}&quot;</span> <span style="color:#7f007f">actionListener</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{form.faireSimulation}&quot;</span> <span style="color:#7f007f">rendered</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{sessionData.menu.faireSimulation}&quot;</span> <span style="color:#7f007f">update</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;:formulaire:contenu&quot;</span><span style="color:#008080">/&gt;</span><span style="color:#000000">  </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">p:menuitem</span> <span style="color:#7f007f">id</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;cmdEffacerSimulation&quot;</span> <span style="color:#7f007f">style</span><span style="color:#000000">=&quot;</span><span style="color:#7f007f">width</span><span style="color:#000000">: </span><span style="font-style:italic;color:#2a00e1">200px</span><span style="color:#000000">&quot; </span><span style="color:#7f007f">onclick</span><span style="color:#000000">=</span><span style="color:#2a00ff">&quot;raz();&quot;</span><span style="color:#000000"> </span><span style="color:#7f007f">immediate</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;true&quot;</span> <span style="color:#7f007f">value</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{msg[&#x27;form.menu.effacerSimulation&#x27;]}&quot;</span> <span style="color:#7f007f">actionListener</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{form.effacerSimulation}&quot;</span> <span style="color:#7f007f">rendered</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{sessionData.menu.effacerSimulation}&quot;</span> <span style="color:#7f007f">update</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;:formulaire:contenu&quot;</span><span style="color:#008080">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">p:menuitem</span> <span style="color:#7f007f">id</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;cmdEnregistrerSimulation&quot;</span> <span style="color:#7f007f">style</span><span style="color:#000000">=&quot;</span><span style="color:#7f007f">width</span><span style="color:#000000">: </span><span style="font-style:italic;color:#2a00e1">200px</span><span style="color:#000000">&quot; </span><span style="color:#7f007f">immediate</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;true&quot;</span> <span style="color:#7f007f">value</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{msg[&#x27;form.menu.enregistrerSimulation&#x27;]}&quot;</span> <span style="color:#7f007f">actionListener</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{form.enregistrerSimulation}&quot;</span> <span style="color:#7f007f">rendered</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{sessionData.menu.enregistrerSimulation}&quot;</span> <span style="color:#7f007f">update</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;:formulaire:contenu&quot;</span><span style="color:#008080">/&gt;</span><span style="color:#000000">            </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">p:submenu</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">p:submenu</span> <span style="color:#7f007f">label</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;Navigation&quot;</span><span style="color:#008080">&gt;</span><span style="color:#000000">  </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">p:menuitem</span> <span style="color:#7f007f">id</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;cmdRetourSimulateur&quot;</span> <span style="color:#7f007f">style</span><span style="color:#000000">=&quot;</span><span style="color:#7f007f">width</span><span style="color:#000000">: </span><span style="font-style:italic;color:#2a00e1">200px</span><span style="color:#000000">&quot; </span><span style="color:#7f007f">immediate</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;true&quot;</span> <span style="color:#7f007f">value</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{msg[&#x27;form.menu.retourSimulateur&#x27;]}&quot;</span> <span style="color:#7f007f">actionListener</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{form.retourSimulateur}&quot;</span> <span style="color:#7f007f">rendered</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{sessionData.menu.retourSimulateur}&quot;</span> <span style="color:#7f007f">update</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;:formulaire:contenu&quot;</span><span style="color:#008080">/&gt;</span><span style="color:#000000">  </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">p:menuitem</span> <span style="color:#7f007f">id</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;cmdVoirSimulations&quot;</span> <span style="color:#7f007f">style</span><span style="color:#000000">=&quot;</span><span style="color:#7f007f">width</span><span style="color:#000000">: </span><span style="font-style:italic;color:#2a00e1">200px</span><span style="color:#000000">&quot; </span><span style="color:#7f007f">immediate</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;true&quot;</span> <span style="color:#7f007f">value</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{msg[&#x27;form.menu.voirSimulations&#x27;]}&quot;</span> <span style="color:#7f007f">actionListener</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{form.voirSimulations}&quot;</span> <span style="color:#7f007f">rendered</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{sessionData.menu.voirSimulations}&quot;</span> <span style="color:#7f007f">update</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;:formulaire:contenu&quot;</span><span style="color:#008080">/&gt;</span><span style="color:#000000">    </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">p:submenu</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">p:menuitem</span> <span style="color:#7f007f">id</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;cmdTerminerSession&quot;</span> <span style="color:#7f007f">immediate</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;true&quot;</span> <span style="color:#7f007f">value</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{msg[&#x27;form.menu.terminerSession&#x27;]}&quot;</span> <span style="color:#7f007f">actionListener</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{form.terminerSession}&quot;</span> <span style="color:#7f007f">rendered</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;#{sessionData.menu.terminerSession}&quot;</span> <span style="color:#7f007f">update</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;:formulaire:contenu&quot;</span><span style="color:#008080">/&gt;</span><span style="color:#000000">         </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">p:menubar</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">p:spacer</span> <span style="color:#7f007f">height</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;50px&quot;</span><span style="color:#008080">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">html</span><span style="color:#008080">&gt;</span></span></span>
+</code></pre></div>
+
 <ul>
-  <li><span style="color: #000000">linha 15: uma barra de menus do PrimeFaces,</span>
+  <li><span style="color: #000000">linha 15: uma barra de menus Primefaces,</span>
   </li>
-  <li><span style="color: #000000">linha 16: uma opção de menu nesta barra,</span>
+  <li><span style="color: #000000">linha 16: uma opção de menu nessa barra,</span>
   </li>
-  <li><span style="color: #000000">linha 17: um item nesta opção de menu.</span>
+  <li><span style="color: #000000">linha 17: um elemento dessa opção de menu.</span>
   </li>
 </ul>
 
